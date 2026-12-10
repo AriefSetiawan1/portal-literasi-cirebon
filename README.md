@@ -98,9 +98,18 @@ Hasil yang diharapkan: `SEMUA UJI SKOR + RLS LULUS`.
 
 ## Yang masih perlu dilengkapi
 
-- **Teks 71 pertanyaan** masih placeholder `[ISI]` di `db/seed_instrumen.py`. Isi tabel `Q` di sana,
-  lalu `pnpm db:instrumen` + `pnpm db:push`. Struktur (peran, dimensi, skor, reverse, penyaring)
-  sudah benar.
+- **Instrumen sudah terisi dari kuesioner resmi**: 72 baris = 71 nomor + `Q8b` (kecamatan, tambahan
+  portal untuk peta/filter). 32 item pra, 16 saat, 10 pasca, 3 indikator inti, 2 penyaring,
+  9 demografi. Satu item reverse (`Q62`).
+- **Perlu konfirmasi pemilik instrumen** (bukan bug, tapi memengaruhi skor):
+  - `Q11` dan `Q13` — opsinya tidak terbaca di dokumen; sementara dipakai 4 pita
+    (`<1 jam / 1–1:59 / 2–2:59 / ≥3 jam` dan `1–2 / 3–4 / 5–6 / >6 bahan`).
+  - `Q6` (Pekerjaan) dan `Q7` (Provinsi) — daftar opsi di dokumen berupa dropdown yang tidak
+    ikut ter-ekstrak; dipakai daftar umum.
+  - `Q24`–`Q27` — teks berakhiran "…", opsinya rentang angka; sementara memakai
+    Tidak Pernah/Jarang/Sering/Selalu.
+  - `Q20` dan `Q21` (membaca karena dorongan orang lain / kewajiban) saat ini **tidak** di-reverse.
+    Kalau dimaksudkan sebagai item negatif, tandai `is_reverse` di `db/seed_instrumen.py`.
 - **Sebaran TKM per kecamatan di peta** belum berupa choropleth: `wilayah` belum menyimpan
   centroid. Saat ini tampil sebagai daftar berwarna. Tambahkan `lat`/`lng` di `wilayah` untuk
   menggambar poligon/titik berwarna.
