@@ -26,14 +26,15 @@ export default async function DetailRespons({ params }: { params: Promise<{ id: 
   const { data: jawaban } = await supabase
     .from("jawaban_respons")
     .select("skor_mentah, skor_final, pertanyaan(kode_soal, nomor_tampil, teks, dimensi, peran), opsi_jawaban(label)")
-    .eq("respons_id", id)
-    .order("pertanyaan(urutan)");
+    .eq("respons_id", id);
 
   const h = (Array.isArray(respons.hasil_skor) ? respons.hasil_skor[0] : respons.hasil_skor) as
     | { tkm_individu: number; nilai_pra: number | null; nilai_saat: number | null; nilai_pasca: number | null; ipm: number | null; kategori: string }
     | null;
 
-  const rows = (jawaban ?? []) as unknown as Baris[];
+  const rows = ((jawaban ?? []) as unknown as Baris[]).sort(
+    (a, b) => (a.pertanyaan?.nomor_tampil ?? 0) - (b.pertanyaan?.nomor_tampil ?? 0),
+  );
   const demografi = (respons.demografi ?? {}) as Record<string, string>;
 
   return (

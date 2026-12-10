@@ -45,6 +45,32 @@ Stack: **Next.js 16 (App Router) + Supabase (Postgres, Auth, Storage, RLS)**.
    pnpm dev
    ```
 
+## Menjalankan tanpa Supabase cloud (lokal)
+
+Berguna untuk uji coba sebelum punya project cloud. Butuh Docker.
+
+```bash
+npx supabase start     # sekali jalan, ±2–5 menit (menarik image)
+pnpm db:push           # migrasi ke 127.0.0.1:54322
+pnpm db:admin          # akun admin sesuai ADMIN_* di .env.local
+pnpm dev
+```
+
+Isi `.env.local` untuk mode lokal:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<JWT role anon>
+SUPABASE_SERVICE_ROLE_KEY=<JWT role service_role>
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
+
+Kunci JWT lokal ditandatangani `JWT_SECRET` dari `npx supabase status` (default:
+`super-secret-jwt-token-with-at-least-32-characters-long`, payload `{"role":"anon"}` /
+`{"role":"service_role"}`). Studio: http://127.0.0.1:54323 · Mailpit: http://127.0.0.1:54324.
+
+Hentikan dengan `npx supabase stop` (tanpa `--no-backup` agar data tersimpan).
+
 ## Perintah
 
 | Perintah | Fungsi |
