@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERD · Portal Literasi Kabupaten Cirebon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #020617; color: #e2e8f0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1700px; margin: 0 auto; padding: 28px 24px 48px; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse 2.4s infinite;
+    align-self: center;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(52,211,153,.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+  h1 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -.2px; }
+  .sub { color: #64748b; font-size: 11.5px; margin: 6px 0 20px; line-height: 1.6; }
+  .sub b { color: #94a3b8; font-weight: 500; }
+  .card {
+    background: #0a1020; border: 1px solid #1e293b; border-radius: 10px;
+    padding: 10px; position: relative;
+  }
+  .toolbar {
+    position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px;
+  }
+  .toolbar button {
+    font-family: inherit; font-size: 11px; color: #94a3b8; background: #111a2e;
+    border: 1px solid #1e293b; border-radius: 5px; padding: 3px 9px; cursor: pointer;
+  }
+  .toolbar button:hover { color: #e2e8f0; border-color: #334155; }
+  .scroller { overflow: auto; max-height: 78vh; border-radius: 6px; }
+  .scroller svg { display: block; transform-origin: 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; }
+  .card h3 { font-size: 12px; margin: 4px 0 10px; color: #e2e8f0; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .card h3::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #22d3ee); }
+  .card ul { margin: 0; padding-left: 16px; }
+  .card li { font-size: 11px; color: #94a3b8; line-height: 1.75; margin-bottom: 7px; }
+  .card li b { color: #e2e8f0; font-weight: 500; }
+  code {
+    font-family: inherit; font-size: 10.5px; background: #111a2e;
+    border: 1px solid #1e293b; border-radius: 4px; padding: 1px 5px; color: #a5b4fc;
+  }
+  footer { margin-top: 22px; color: #475569; font-size: 10.5px; display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="dot"></div>
+    <h1>ERD — Portal Literasi Kabupaten Cirebon</h1>
+  </header>
+  <p class="sub">
+    17 tabel · 24 relasi · Postgres / Supabase ·
+    <b>PRD v0.2</b> FR-S1–S6, FR-DP1–DP8, FR-DI1–DI7, FR-IN1–IN5, FR-TB1–TB9, FR-BA1–BA11, FR-PL1–PL6, FR-AK1–AK3
+  </p>
+
+  <div class="card">
+    <div class="toolbar">
+      <button onclick="zoom(-1)">−</button>
+      <button onclick="zoom(0)">100%</button>
+      <button onclick="zoom(1)">+</button>
+    </div>
+    <div class="scroller" id="sc"><!--SVG--></div>
+  </div>
+
+  <div class="cards">
+    <div class="card" style="--c:#a78bfa">
+      <h3>Keputusan skema</h3>
+      <ul>
+        <li><b><code>kode_soal</code> ≠ <code>nomor_tampil</code></b> — kode Q1–Q71 stabil, nomor tampil boleh dobel (dua soal no. 9). Rumus mengacu kode.</li>
+        <li><b><code>rule_version.snapshot</code></b> JSONB — salinan bobot + interval saat dipakai. Ubah bobot tidak mengubah periode lama (FR-IN4).</li>
+        <li><b><code>skor_mentah</code> + <code>skor_final</code></b> disimpan dua-duanya — reverse Q62 bisa diaudit, bukan cuma hasil akhir.</li>
+        <li><b><code>wilayah.parent_id</code></b> self-reference — kabupaten/kota → kecamatan satu tabel, bukan dua.</li>
+        <li><b><code>demografi</code> JSONB + <code>wilayah_id</code> kolom nyata</b> — filter cepat tetap terindeks, sisanya fleksibel.</li>
+      </ul>
+    </div>
+    <div class="card" style="--c:#fb7185">
+      <h3>Sengaja tidak dibuat</h3>
+      <ul>
+        <li><b>Tanpa <code>audit_log</code></b> — di luar lingkup rilis awal (PRD §4). Jejak minimal lewat <code>created_at</code> / <code>penulis_id</code> / <code>reviewed_by</code>.</li>
+        <li><b>Tanpa constraint anti-respons-ganda</b> — PRD menyatakan respons ganda diterima. Jangan tambah tanpa keputusan Dispusip.</li>
+        <li><b>Tanpa tabel TKM resmi</b> — fitur input nilai Perpusnas sudah dihapus di v0.2.</li>
+        <li><b>Masyarakat bukan baris <code>profiles</code></b> — mereka role <code>anon</code> Supabase, tidak pernah login.</li>
+        <li><b><code>pengajuan.target_id</code> tanpa FK</b> — polimorfik (taman_baca atau kegiatan). Divalidasi di app/trigger.</li>
+      </ul>
+    </div>
+    <div class="card" style="--c:#34d399">
+      <h3>Constraint &amp; indeks wajib</h3>
+      <ul>
+        <li><code>unique (respons_id)</code> di <code>hasil_skor</code> — satu respons satu hasil skor.</li>
+        <li><code>check (skor between 1 and skala_max)</code> di <code>opsi_jawaban</code>.</li>
+        <li><code>unique (instrumen_id, kode_soal)</code> dan <code>unique (instrumen_id, versi)</code> di <code>rule_version</code>.</li>
+        <li>Indeks <code>jawaban_respons(respons_id)</code>, <code>respons_survei(periode_id, wilayah_id)</code>.</li>
+        <li>Indeks parsial <code>berita_acara(published_at desc) where status='terpublikasi'</code>.</li>
+        <li>GIN pada <code>respons_survei.demografi</code> untuk filter usia/pendidikan/pekerjaan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>src: db/erd.py</span>
+    <span>generate ulang: python db/erd.py</span>
+    <span>ERD bukan DDL — skema final setelah validasi kebutuhan</span>
+  </footer>
+</div>
+<script>
+  var z = 1, el = document.getElementById('sc').firstElementChild;
+  function zoom(d) {
+    z = d === 0 ? 1 : Math.min(2, Math.max(0.35, z + d * 0.15));
+    el.style.transform = 'scale(' + z + ')';
+    el.style.width = (el.viewBox.baseVal.width * z) + 'px';
+    el.style.height = (el.viewBox.baseVal.height * z) + 'px';
+  }
+</script>
+</body>
+</html>
