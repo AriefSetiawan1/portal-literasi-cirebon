@@ -31,6 +31,12 @@ export async function buatAkun(formData: FormData) {
   });
   if (error) balik(error.message);
 
+  // Trigger hanya membuat profil 'pengelola' nonaktif (lihat 0007_harden_signup.sql).
+  // Peran & aktivasi yang sebenarnya ditetapkan di sini, lewat service_role.
+  if (data.user) {
+    await admin.from("profiles").update({ nama, role, is_active: true }).eq("id", data.user.id);
+  }
+
   if (role === "pengelola" && tamanBacaId && data.user) {
     await admin
       .from("pengelola_taman_baca")

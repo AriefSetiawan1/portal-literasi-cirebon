@@ -38,12 +38,17 @@ const { data, error } = await admin.auth.admin.createUser({
 
 if (error) {
   if (String(error.message).toLowerCase().includes("already")) {
-    console.log("Akun sudah ada:", email);
+    // Akun sudah ada: tetap pastikan profilnya admin & aktif (trigger 0007 membuat nonaktif).
+    const { data: ada } = await admin.auth.admin.listUsers();
+    const u = ada?.users?.find((x) => x.email === email);
+    if (u) await admin.from("profiles").update({ role: "admin", nama, is_active: true }).eq("id", u.id);
+    console.log("Akun sudah ada, profil diselaraskan:", email);
     process.exit(0);
   }
   console.error(error.message);
   process.exit(1);
 }
 
-await admin.from("profiles").update({ role: "admin", nama }).eq("id", data.user.id);
+// Trigger 0007 hanya membuat profil 'pengelola' nonaktif; peran asli ditetapkan di sini.
+await admin.from("profiles").update({ role: "admin", nama, is_active: true }).eq("id", data.user.id);
 console.log("Admin dibuat:", email);
