@@ -26,7 +26,7 @@ export default async function KelolaLayout({ children }: { children: React.React
           <Link
             key={m.href}
             href={m.href}
-            className="whitespace-nowrap rounded-t-md px-3 py-2 text-sm text-slate-400 hover:bg-slate-900 hover:text-white"
+            className="whitespace-nowrap rounded-t-md px-3 py-2 text-sm text-slate-400 hover:bg-brand-tint hover:text-brand"
           >
             {m.label}
           </Link>

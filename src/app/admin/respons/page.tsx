@@ -63,7 +63,7 @@ export default async function ResponsPage({
         <Link
           href="/admin/respons"
           className={`rounded-md px-2.5 py-1 text-xs ring-1 ${
-            !status ? "bg-slate-800 text-white ring-slate-700" : "text-slate-400 ring-slate-800"
+            !status ? "bg-brand text-white ring-brand" : "text-slate-400 ring-slate-800"
           }`}
         >
           Semua
@@ -74,7 +74,7 @@ export default async function ResponsPage({
             href={`/admin/respons?status=${s.status}`}
             className={`rounded-md px-2.5 py-1 text-xs ring-1 ${
               status === s.status
-                ? "bg-slate-800 text-white ring-slate-700"
+                ? "bg-brand text-white ring-brand"
                 : "text-slate-400 ring-slate-800"
             }`}
           >

@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   // Cache Components tidak memberi manfaat di sini dan memaksa Suspense di tiap rute.
   cacheComponents: false,
   reactCompiler: true,
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

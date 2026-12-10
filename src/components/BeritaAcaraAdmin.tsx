@@ -177,7 +177,7 @@ export default function BeritaAcaraAdmin({
                   </span>
                   <Link
                     href={`/berita-acara/${b.id}`}
-                    className="truncate text-sm text-slate-200 hover:text-white"
+                    className="truncate text-sm text-slate-200 hover:text-brand"
                   >
                     {b.judul}
                   </Link>

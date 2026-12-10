@@ -33,15 +33,15 @@ export default async function Beranda() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <section className="py-16 md:py-24">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-indigo-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           Kabupaten Cirebon
         </p>
-        <h1 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight leading-tight">
+        <h1 className="mt-4 text-[2rem] md:text-5xl font-extrabold tracking-tight leading-[1.15]">
           Portal Literasi
           <br />
-          <span className="text-slate-500">Kabupaten Cirebon</span>
+          <span className="text-brand">Kabupaten Cirebon</span>
         </h1>
-        <p className="mt-6 max-w-xl text-sm md:text-base leading-relaxed text-slate-400">
+        <p className="mt-6 max-w-xl text-base md:text-lg leading-[1.8] text-slate-400">
           Satu tempat untuk melihat tingkat kegemaran membaca hasil survei, menemukan taman baca
           terdekat, dan membaca berita acara kegiatan literasi.
         </p>
@@ -58,7 +58,7 @@ export default async function Beranda() {
       <section className="grid gap-4 sm:grid-cols-3 pb-16">
         <div className="card">
           <p className="label">TKM Hasil Survei Portal</p>
-          <p className="text-4xl font-semibold tabular-nums">
+          <p className="text-4xl font-extrabold tabular-nums text-brand">
             {r && r.n > 0 ? angka(r.tkm) : "—"}
           </p>
           <p className="mt-2 text-xs text-slate-500">
@@ -69,7 +69,7 @@ export default async function Beranda() {
         </div>
         <div className="card">
           <p className="label">Indeks Perilaku Membaca</p>
-          <p className="text-4xl font-semibold tabular-nums">
+          <p className="text-4xl font-extrabold tabular-nums text-brand">
             {r && r.n > 0 ? angka(r.ipm) : "—"}
           </p>
           <p className="mt-2 text-xs text-slate-500">
@@ -78,34 +78,34 @@ export default async function Beranda() {
         </div>
         <div className="card">
           <p className="label">Taman Baca Terverifikasi</p>
-          <p className="text-4xl font-semibold tabular-nums">{tb}</p>
+          <p className="text-4xl font-extrabold tabular-nums text-brand">{tb}</p>
           <p className="mt-2 text-xs text-slate-500">Titik lokasi tampil di Peta Literasi</p>
         </div>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 pb-20">
-        <Link href="/dashboard" className="card hover:border-slate-600 transition group">
-          <h2 className="text-base font-semibold group-hover:text-white">Dashboard TKM</h2>
+        <Link href="/dashboard" className="card transition group hover:border-brand/40 hover:shadow-[0_10px_25px_-4px_rgba(15,94,92,0.12),0_4px_6px_-2px_rgba(15,94,92,0.04)]">
+          <h2 className="text-base font-semibold group-hover:text-brand">Dashboard TKM</h2>
           <p className="mt-2 text-sm text-slate-400 leading-relaxed">
             Nilai TKM, sub-indeks perilaku membaca, dan sebaran per kecamatan. Bisa difilter
             berdasarkan wilayah, usia, jenis kelamin, pendidikan, dan pekerjaan.
           </p>
         </Link>
-        <Link href="/peta" className="card hover:border-slate-600 transition group">
-          <h2 className="text-base font-semibold group-hover:text-white">Peta Literasi</h2>
+        <Link href="/peta" className="card transition group hover:border-brand/40 hover:shadow-[0_10px_25px_-4px_rgba(15,94,92,0.12),0_4px_6px_-2px_rgba(15,94,92,0.04)]">
+          <h2 className="text-base font-semibold group-hover:text-brand">Peta Literasi</h2>
           <p className="mt-2 text-sm text-slate-400 leading-relaxed">
             Titik lokasi taman baca yang sudah terverifikasi, beserta kegiatan literasi dan berita
             acara terkait.
           </p>
         </Link>
-        <Link href="/berita-acara" className="card hover:border-slate-600 transition group">
-          <h2 className="text-base font-semibold group-hover:text-white">Berita Acara</h2>
+        <Link href="/berita-acara" className="card transition group hover:border-brand/40 hover:shadow-[0_10px_25px_-4px_rgba(15,94,92,0.12),0_4px_6px_-2px_rgba(15,94,92,0.04)]">
+          <h2 className="text-base font-semibold group-hover:text-brand">Berita Acara</h2>
           <p className="mt-2 text-sm text-slate-400 leading-relaxed">
             Dokumentasi kegiatan di taman baca: komunitas, pelatihan, dan kunjungan dinas.
           </p>
         </Link>
-        <Link href="/survei" className="card hover:border-slate-600 transition group">
-          <h2 className="text-base font-semibold group-hover:text-white">Survei TKM</h2>
+        <Link href="/survei" className="card transition group hover:border-brand/40 hover:shadow-[0_10px_25px_-4px_rgba(15,94,92,0.12),0_4px_6px_-2px_rgba(15,94,92,0.04)]">
+          <h2 className="text-base font-semibold group-hover:text-brand">Survei TKM</h2>
           <p className="mt-2 text-sm text-slate-400 leading-relaxed">
             71 pertanyaan, dibagi per bagian. Tanpa akun, tanpa data pribadi. Perlu waktu sekitar
             10–15 menit.

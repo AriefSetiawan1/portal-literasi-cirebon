@@ -26,20 +26,12 @@ export type Ringkasan = {
 
 export type Wilayah = { id: string; nama: string; parent_id: string | null };
 
-export const KATEGORI_WARNA: Record<string, string> = {
-  "Sangat Rendah": "#7f1d1d",
-  Rendah: "#ea580c",
-  Sedang: "#eab308",
-  Tinggi: "#65a30d",
-  "Sangat Tinggi": "#15803d",
-};
-
 export const KATEGORI_KELAS: Record<string, string> = {
-  "Sangat Rendah": "bg-red-900/40 text-red-200 ring-red-800",
-  Rendah: "bg-orange-900/40 text-orange-200 ring-orange-800",
-  Sedang: "bg-yellow-900/30 text-yellow-200 ring-yellow-800",
-  Tinggi: "bg-lime-900/30 text-lime-200 ring-lime-800",
-  "Sangat Tinggi": "bg-emerald-900/40 text-emerald-200 ring-emerald-800",
+  "Sangat Rendah": "bg-err-tint text-err ring-err/30",
+  Rendah: "bg-accent-tint text-accent-dark ring-accent/50",
+  Sedang: "bg-warn-tint text-warn ring-warn/30",
+  Tinggi: "bg-lime-100 text-lime-800 ring-lime-300",
+  "Sangat Tinggi": "bg-ok-tint text-ok ring-ok/30",
 };
 
 export function angka(v: number | null | undefined, digit = 2) {

@@ -34,7 +34,7 @@ export default function MapClient({ titik }: { titik: Titik[] }) {
 
       const ikon = L.divIcon({
         className: "",
-        html: '<div style="width:14px;height:14px;border-radius:50%;background:#6366f1;border:2px solid #c7d2fe;box-shadow:0 0 0 3px rgba(99,102,241,.25)"></div>',
+        html: '<div style="width:14px;height:14px;border-radius:50%;background:#0f5e5c;border:2px solid #e6f3f2;box-shadow:0 0 0 3px rgba(15,94,92,.22)"></div>',
         iconSize: [14, 14],
         iconAnchor: [7, 7],
       });
@@ -44,7 +44,7 @@ export default function MapClient({ titik }: { titik: Titik[] }) {
           .addTo(map!)
           .bindPopup(
             `<strong>${t.nama}</strong><br/>${t.alamat ?? ""}${
-              t.deskripsi ? `<br/><span style="color:#555">${t.deskripsi}</span>` : ""
+              t.deskripsi ? `<br/><span style="color:#64748b">${t.deskripsi}</span>` : ""
             }`,
           );
       });
