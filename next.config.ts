@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   reactCompiler: true,
   devIndicators: false,
+  // Windows dev: avoid spawning a static-paths child process for dynamic routes.
+  experimental: { workerThreads: process.platform === "win32" && process.env.NODE_ENV === "development" },
   turbopack: {
     rules: {
       "*.css": {

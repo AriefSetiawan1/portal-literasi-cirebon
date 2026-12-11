@@ -38,7 +38,7 @@
   --color-slate-300: #1f2933;
   --color-slate-400: #44515e;
   --color-slate-500: #64748b;
-  --color-slate-600: #7c8794;
+  --color-slate-600: #566575;
   --color-slate-700: #d5cfc4;
   --color-slate-800: #e5e0d8;
   --color-slate-900: #ffffff;
@@ -134,7 +134,8 @@ textarea.input {
 }
 
 /* Tombol — radius 8px */
-.btn {
+:where(.btn, .btn-primary, .btn-ghost, .btn-accent, .btn-danger) {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -151,11 +152,11 @@ textarea.input {
     border-color 0.15s,
     color 0.15s;
 }
-.btn:disabled {
+:is(.btn, .btn-primary, .btn-ghost, .btn-accent, .btn-danger):disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.btn:focus-visible {
+:is(a, button):focus-visible {
   outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }
