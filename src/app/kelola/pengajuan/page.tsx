@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { profilSaya } from "@/lib/auth";
 import { ajukanData } from "./actions";
+import PetaPilihLokasi from "@/components/PetaPilihLokasi";
 
 
 const WARNA: Record<string, string> = {
@@ -91,37 +92,8 @@ export default async function PengajuanPengelola({
           </label>
           <input id="nama" name="nama" className="input" required />
         </div>
-        <div>
-          <label className="label" htmlFor="kecamatan_id">
-            Kecamatan
-          </label>
-          <select id="kecamatan_id" name="kecamatan_id" className="input">
-            <option value="">—</option>
-            {kecamatan.map((k) => (
-              <option key={k.id} value={k.id}>
-                {k.nama}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="sm:col-span-2">
-          <label className="label" htmlFor="alamat">
-            Alamat
-          </label>
-          <input id="alamat" name="alamat" className="input" />
-        </div>
-        <div>
-          <label className="label" htmlFor="lat">
-            Latitude
-          </label>
-          <input id="lat" name="lat" type="number" step="0.000001" className="input" />
-        </div>
-        <div>
-          <label className="label" htmlFor="lng">
-            Longitude
-          </label>
-          <input id="lng" name="lng" type="number" step="0.000001" className="input" />
-        </div>
+        <PetaPilihLokasi kecamatan={kecamatan} />
+
         <div className="sm:col-span-2">
           <label className="label" htmlFor="deskripsi">
             Deskripsi
