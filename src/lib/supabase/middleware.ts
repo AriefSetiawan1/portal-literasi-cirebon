@@ -21,7 +21,17 @@ export async function updateSession(request: NextRequest) {
 
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
+
+  // Cookie sesi lama/rusak (mis. sisa proyek Supabase sebelumnya) membuat
+  // halaman admin terus memantul ke /login. Buang agar sesi bisa dibuat ulang.
+  if (error && !user) {
+    request.cookies
+      .getAll()
+      .filter((c) => c.name.startsWith("sb-"))
+      .forEach((c) => response.cookies.delete(c.name));
+  }
 
   const path = request.nextUrl.pathname;
   const privat = path.startsWith("/admin") || path.startsWith("/kelola");

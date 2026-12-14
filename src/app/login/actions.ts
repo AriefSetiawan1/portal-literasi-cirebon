@@ -11,8 +11,31 @@ export async function masuk(_prev: string | null, formData: FormData): Promise<s
   if (!email || !password) return "Email dan kata sandi wajib diisi.";
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return "Login gagal. Periksa email dan kata sandi.";
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
-  redirect(next && next.startsWith("/") ? next : "/");
+  if (error) {
+    if (error.code === "invalid_credentials" || error.status === 400) {
+      return "Email atau kata sandi salah.";
+    }
+    if (error.code === "email_not_confirmed") return "Email belum dikonfirmasi.";
+    return `Login gagal (${error.code ?? error.status ?? "tidak diketahui"}). Coba lagi.`;
+  }
+
+  // Tanpa ?next=, arahkan langsung ke area sesuai peran.
+  let tujuan = next && next.startsWith("/") ? next : "";
+  if (!tujuan && data.user) {
+    const { data: profil } = await supabase
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (profil && profil.is_active === false) {
+      await supabase.auth.signOut();
+      return "Akun Anda belum diaktifkan admin Dispusip.";
+    }
+    tujuan = profil?.role === "admin" ? "/admin" : profil?.role === "pengelola" ? "/kelola" : "/";
+  }
+
+  redirect(tujuan || "/");
 }

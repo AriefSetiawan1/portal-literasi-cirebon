@@ -63,6 +63,7 @@ export default function SurveiForm({
   kecamatan: Wilayah[];
   kabupaten: Wilayah[];
 }) {
+  const [cek, setCek] = useState(false);
   const [setuju, setSetuju] = useState(false);
   const [langkah, setLangkah] = useState(0);
   const [jawab, setJawab] = useState<Jawab>({});
@@ -161,18 +162,23 @@ export default function SurveiForm({
             <li>· Dua pertanyaan awal menentukan kelayakan; jika tidak memenuhi, survei berhenti.</li>
           </ul>
         </div>
-        <label className="mt-6 flex items-start gap-3 text-sm text-slate-300">
+        <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm text-ink">
           <input
             type="checkbox"
-            checked={setuju}
-            onChange={(e) => setSetuju(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900"
+            checked={cek}
+            onChange={(e) => setCek(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
           />
           <span>Saya sudah membaca ketentuan di atas dan bersedia mengisi survei ini.</span>
         </label>
-        <button onClick={() => setSetuju(true)} className="btn-primary mt-6" disabled={setuju}>
+        <button
+          onClick={() => setSetuju(true)}
+          className="btn btn-primary mt-6"
+          disabled={!cek}
+        >
           Mulai mengisi
         </button>
+        {!cek && <p className="mt-2 text-xs text-muted">Centang pernyataan di atas untuk mulai.</p>}
       </div>
     );
   }
@@ -197,6 +203,7 @@ export default function SurveiForm({
               } catch {}
               setJawab({});
               setLangkah(0);
+              setCek(false);
               setSetuju(false);
               setSelesai(false);
               window.scrollTo({ top: 0 });
