@@ -180,19 +180,34 @@ export default function SurveiForm({
   if (selesai) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-900/40 text-emerald-300">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-ok-tint text-lg font-bold text-ok">
           ✓
         </div>
-        <h1 className="mt-5 text-2xl font-semibold">Terima kasih</h1>
+        <h1 className="mt-5 text-2xl font-bold">Terima kasih</h1>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
           Jawaban Anda tersimpan. Hasilnya masuk ke perhitungan TKM Hasil Survei Portal setelah
-          dinyatakan valid.
+          dinyatakan valid. Satu orang boleh ikut lebih dari sekali.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link href="/dashboard" className="btn-primary">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            className="btn btn-primary"
+            onClick={() => {
+              try {
+                sessionStorage.removeItem(KUNCI_DRAFT);
+              } catch {}
+              setJawab({});
+              setLangkah(0);
+              setSetuju(false);
+              setSelesai(false);
+              window.scrollTo({ top: 0 });
+            }}
+          >
+            Isi survei lagi
+          </button>
+          <Link href="/dashboard" className="btn btn-ghost">
             Lihat dashboard
           </Link>
-          <Link href="/" className="btn-ghost">
+          <Link href="/" className="btn btn-ghost">
             Beranda
           </Link>
         </div>

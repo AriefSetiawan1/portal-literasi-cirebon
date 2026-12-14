@@ -12,9 +12,12 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Portal Literasi Kabupaten Cirebon",
+  title: {
+    default: "LENTERA — Kabupaten Cirebon",
+    template: "%s · LENTERA",
+  },
   description:
-    "Dashboard TKM hasil survei, peta taman baca, kegiatan literasi, dan berita acara Kabupaten Cirebon.",
+    "LENTERA (Layanan Peta Taman Baca dan Acara Literasi) Kabupaten Cirebon: dashboard TKM hasil survei, peta taman baca, kegiatan literasi, dan berita acara.",
 };
 
 const NAV = [
@@ -48,7 +51,7 @@ async function SesiNav() {
       {area ? (
         <>
           <Link href={area} className="btn-ghost !px-3 !py-1.5 text-xs">
-            {user?.role === "admin" ? "Panel Admin" : "Panel Pengelola"}
+            Dashboard
           </Link>
           <form action="/auth/signout" method="post">
             <button className="text-xs text-slate-500 hover:text-brand">Keluar</button>
@@ -71,11 +74,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-6xl px-4">
             <div className="flex h-14 items-center justify-between gap-4">
               <Link href="/" className="flex items-center gap-2.5 shrink-0">
-                <span className="grid h-7 w-7 place-items-center rounded-md bg-brand text-xs font-bold text-white">
-                  LC
+                <span className="grid h-8 w-8 place-items-center rounded-md bg-brand text-white shadow-[0_2px_8px_-1px_rgba(15,94,92,0.4)]">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2v2" />
+                    <path d="M8 5h8" />
+                    <path d="M9.5 5 8 7h8l-1.5-2" />
+                    <path d="M7.5 7h9l-1 11.5a1.5 1.5 0 0 1-1.5 1.4h-4a1.5 1.5 0 0 1-1.5-1.4Z" />
+                    <path d="M12 10v5" />
+                    <path d="M10.5 12.5h3" />
+                  </svg>
                 </span>
-                <span className="text-sm font-semibold tracking-tight">
-                  Literasi Cirebon
+                <span className="text-base font-extrabold uppercase tracking-[0.08em] text-brand">
+                  LENTERA
                 </span>
               </Link>
 
@@ -125,6 +144,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Nilai TKM pada portal ini adalah <strong className="text-slate-400">TKM Hasil Survei
               Portal Literasi Kabupaten Cirebon</strong>, dihitung dari respons kuesioner yang masuk
               ke portal. Bukan angka resmi Perpusnas.
+            </p>
+            <p className="font-semibold text-slate-400">
+              LENTERA — Layanan Peta Taman Baca dan Acara Literasi Kabupaten Cirebon.
             </p>
             <p>Dinas Perpustakaan dan Kearsipan Kabupaten Cirebon.</p>
           </div>
