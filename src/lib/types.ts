@@ -8,6 +8,7 @@ export type Pertanyaan = {
   tipe: "pilihan" | "likert" | "wilayah";
   peran: "penyaring" | "demografi" | "indikator_inti" | "dimensi";
   dimensi: "pra" | "saat" | "pasca" | null;
+  is_reverse: boolean;
   wajib: boolean;
   urutan: number;
   opsi_jawaban: Opsi[];

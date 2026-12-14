@@ -4,6 +4,7 @@ import DashboardShell, { type MenuItem } from "@/components/DashboardShell";
 const MENU: MenuItem[] = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/respons", label: "Data survei" },
+  { href: "/admin/instrumen", label: "Instrumen" },
   { href: "/admin/pengajuan", label: "Pengajuan" },
   { href: "/admin/taman-baca", label: "Taman baca" },
   { href: "/admin/berita-acara", label: "Berita acara" },
