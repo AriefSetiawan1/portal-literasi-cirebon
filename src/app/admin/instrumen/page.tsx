@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Pertanyaan } from "@/lib/types";
 import {
+  batalkanVersi,
   buatVersiBaru,
   geserPertanyaan,
   hapusOpsi,
@@ -21,9 +23,9 @@ const PERAN_LABEL: Record<string, string> = {
 export default async function AdminInstrumen({
   searchParams,
 }: {
-  searchParams: Promise<{ pesan?: string }>;
+  searchParams: Promise<{ pesan?: string; batal?: string }>;
 }) {
-  const { pesan } = await searchParams;
+  const { pesan, batal } = await searchParams;
   const supabase = await createClient();
 
   const { data: instrumen } = await supabase
@@ -75,13 +77,38 @@ export default async function AdminInstrumen({
             {jumlahRespons ?? 0} respons
           </p>
         </div>
-        {terkunci && (
+        {terkunci ? (
           <form action={buatVersiBaru}>
             <input type="hidden" name="instrumen_id" value={instrumen.id} />
             <button className="btn btn-primary">Buat versi baru</button>
           </form>
+        ) : (
+          instrumen.versi > 1 && (
+            <Link href="/admin/instrumen?batal=1" className="btn btn-ghost">
+              Batalkan versi ini
+            </Link>
+          )
         )}
       </div>
+
+      {batal === "1" && !terkunci && instrumen.versi > 1 && (
+        <div className="banner banner-warn">
+          <p className="font-semibold">Batalkan versi {instrumen.versi}?</p>
+          <p className="mt-1">
+            Versi {instrumen.versi} beserta pertanyaan dan opsinya akan dihapus, lalu versi{" "}
+            {instrumen.versi - 1} aktif kembali. Tindakan ini tidak bisa diurungkan.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <form action={batalkanVersi}>
+              <input type="hidden" name="instrumen_id" value={instrumen.id} />
+              <button className="btn btn-danger">Ya, hapus versi {instrumen.versi}</button>
+            </form>
+            <Link href="/admin/instrumen" className="btn btn-ghost">
+              Jangan, kembali
+            </Link>
+          </div>
+        </div>
+      )}
 
       {terkunci && (
         <p className="banner banner-warn">

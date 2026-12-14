@@ -210,6 +210,17 @@ export async function hapusOpsi(formData: FormData) {
   kembali("Opsi dihapus.");
 }
 
+export async function batalkanVersi(formData: FormData) {
+  await wajibAdmin();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("instrumen_batalkan", {
+    p_instrumen: String(formData.get("instrumen_id") ?? ""),
+  });
+  if (error) kembali(error.message);
+  revalidatePath("/admin/instrumen");
+  kembali("Versi baru dibatalkan. Versi sebelumnya aktif lagi.");
+}
+
 export async function buatVersiBaru(formData: FormData) {
   await wajibAdmin();
   const supabase = await createClient();
