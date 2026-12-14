@@ -14,6 +14,10 @@ export async function masuk(_prev: string | null, formData: FormData): Promise<s
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
+    // status 0 / AuthRetryableFetchError: jaringan ke Supabase putus, bukan salah sandi.
+    if (!error.status || error.name === "AuthRetryableFetchError") {
+      return "Server login Supabase tidak merespons. Periksa koneksi lalu coba lagi.";
+    }
     if (error.code === "invalid_credentials" || error.status === 400) {
       return "Email atau kata sandi salah.";
     }
