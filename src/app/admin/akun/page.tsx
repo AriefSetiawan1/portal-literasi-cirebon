@@ -27,7 +27,8 @@ export default async function AkunPage({
       <div>
         <h2 className="text-lg font-semibold">Akun dan hak akses</h2>
         <p className="mt-1 text-sm text-slate-500">
-          Setiap akun pengelola wajib terhubung ke minimal satu taman baca — dasar pembatasan akses.
+          Akun pengelola dapat dibuat tanpa taman baca. Tanpa tautan ke taman baca, pengelola belum
+          dapat mengelola berita acara dan hanya melihat taman baca kosong di panel kelola.
         </p>
       </div>
 
@@ -68,10 +69,10 @@ export default async function AkunPage({
         </div>
         <div>
           <label className="label" htmlFor="taman_baca_id">
-            Taman baca (untuk pengelola)
+            Taman baca (untuk pengelola, opsional)
           </label>
           <select id="taman_baca_id" name="taman_baca_id" className="input">
-            <option value="">—</option>
+            <option value="">— Tanpa taman baca —</option>
             {tamanBaca.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.nama}
