@@ -1,7 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { profilSaya } from "@/lib/auth";
-import { ajukanData } from "./actions";
-import PetaPilihLokasi from "@/components/PetaPilihLokasi";
+import PengajuanForm from "./PengajuanForm";
 
 
 const WARNA: Record<string, string> = {
@@ -22,7 +21,10 @@ export default async function PengajuanPengelola({
 
   const [{ data: tbRaw }, { data: pengajuanRaw }, { data: tautanRaw }, { data: kecRaw }] =
     await Promise.all([
-      supabase.from("taman_baca").select("id, nama").order("nama"),
+      supabase
+        .from("taman_baca")
+        .select("id, nama, alamat, kecamatan_id, lat, lng, deskripsi")
+        .order("nama"),
       supabase
         .from("pengajuan")
         .select("id, tipe, status, payload, catatan_admin, created_at")
@@ -32,7 +34,15 @@ export default async function PengajuanPengelola({
       supabase.from("wilayah").select("id, nama").eq("tipe", "kecamatan").order("nama"),
     ]);
 
-  const semuaTb = (tbRaw ?? []) as { id: string; nama: string }[];
+  const semuaTb = (tbRaw ?? []) as {
+    id: string;
+    nama: string;
+    alamat: string | null;
+    kecamatan_id: string | null;
+    lat: number | null;
+    lng: number | null;
+    deskripsi: string | null;
+  }[];
   const idMilik = new Set((tautanRaw ?? []).map((t) => t.taman_baca_id));
   const tbMilik = semuaTb.filter((t) => idMilik.has(t.id));
   const kecamatan = (kecRaw ?? []) as { id: string; nama: string }[];
@@ -60,50 +70,7 @@ export default async function PengajuanPengelola({
         </p>
       )}
 
-      <form action={ajukanData} className="card grid gap-3 sm:grid-cols-2">
-        <h3 className="text-sm font-semibold sm:col-span-2">Pengajuan baru</h3>
-
-        <div>
-          <label className="label" htmlFor="tipe">
-            Jenis data
-          </label>
-          <select id="tipe" name="tipe" className="input" defaultValue="taman_baca">
-            <option value="taman_baca">Taman baca</option>
-            <option value="kegiatan">Kegiatan literasi</option>
-          </select>
-        </div>
-        <div>
-          <label className="label" htmlFor="target_id">
-            Ubah data yang sudah ada (opsional)
-          </label>
-          <select id="target_id" name="target_id" className="input">
-            <option value="">Data baru</option>
-            {tbMilik.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.nama}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="label" htmlFor="nama">
-            Nama
-          </label>
-          <input id="nama" name="nama" className="input" required />
-        </div>
-        <PetaPilihLokasi kecamatan={kecamatan} />
-
-        <div className="sm:col-span-2">
-          <label className="label" htmlFor="deskripsi">
-            Deskripsi
-          </label>
-          <textarea id="deskripsi" name="deskripsi" rows={3} className="input" />
-        </div>
-        <div className="flex items-end">
-          <button className="btn-primary">Kirim pengajuan</button>
-        </div>
-      </form>
+      <PengajuanForm tbMilik={tbMilik} kecamatan={kecamatan} />
 
       <div className="card">
         <h3 className="text-sm font-semibold">Status pengajuan</h3>

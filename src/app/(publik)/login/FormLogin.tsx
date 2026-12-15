@@ -3,8 +3,8 @@
 import { useActionState } from "react";
 import { masuk } from "./actions";
 
-export default function FormLogin({ next }: { next: string }) {
-  const [pesan, aksi, pending] = useActionState(masuk, null);
+export default function FormLogin({ next, pesanAwal }: { next: string; pesanAwal?: string | null }) {
+  const [pesan, aksi, pending] = useActionState(masuk, pesanAwal ?? null);
 
   return (
     <form action={aksi} className="card mt-6 space-y-4">

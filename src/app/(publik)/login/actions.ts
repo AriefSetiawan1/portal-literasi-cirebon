@@ -25,21 +25,23 @@ export async function masuk(_prev: string | null, formData: FormData): Promise<s
     return `Login gagal (${error.code ?? error.status ?? "tidak diketahui"}). Coba lagi.`;
   }
 
+  // Status akun & peran selalu dicek, termasuk saat datang lewat ?next=.
+  const { data: profil } = await supabase
+    .from("profiles")
+    .select("role, is_active")
+    .eq("id", data.user.id)
+    .maybeSingle();
+
+  if (profil?.is_active === false) {
+    await supabase.auth.signOut();
+    return "Akun Anda belum diaktifkan admin Dispusip.";
+  }
+
   // Tanpa ?next=, arahkan langsung ke area sesuai peran.
   let tujuan = next && next.startsWith("/") ? next : "";
-  if (!tujuan && data.user) {
-    const { data: profil } = await supabase
-      .from("profiles")
-      .select("role, is_active")
-      .eq("id", data.user.id)
-      .maybeSingle();
-
-    if (profil && profil.is_active === false) {
-      await supabase.auth.signOut();
-      return "Akun Anda belum diaktifkan admin Dispusip.";
-    }
+  if (!tujuan) {
     tujuan = profil?.role === "admin" ? "/admin" : profil?.role === "pengelola" ? "/kelola" : "/";
   }
 
-  redirect(tujuan || "/");
+  redirect(tujuan);
 }

@@ -32,6 +32,10 @@ export default function BeritaAcaraAdmin({
   edit?: BARow;
   pesan?: string;
 }) {
+  // Pengelola wajib menautkan taman baca yang ia kelola: RLS berita_acara
+  // menolak insert dengan taman_baca_id kosong.
+  const wajibTaut = ke.startsWith("/kelola");
+
   return (
     <div className="space-y-6">
       {pesan && (
@@ -77,8 +81,9 @@ export default function BeritaAcaraAdmin({
               name="taman_baca_id"
               className="input"
               defaultValue={edit?.taman_baca_id ?? ""}
+              required={wajibTaut}
             >
-              <option value="">Tidak terkait taman baca</option>
+              <option value="">{wajibTaut ? "— Pilih taman baca —" : "Tidak terkait taman baca"}</option>
               {tamanBaca.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.nama}

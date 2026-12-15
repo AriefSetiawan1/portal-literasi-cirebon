@@ -17,6 +17,7 @@ export async function profilSaya(): Promise<{ userId: string; profil: Profil } |
     .maybeSingle();
 
   if (!data) return null;
+  if ((data as { is_active?: boolean }).is_active === false) return null;
   return { userId: user.id, profil: data as Profil };
 }
 

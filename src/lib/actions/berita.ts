@@ -26,6 +26,10 @@ export async function simpanBA(formData: FormData) {
     kembali(ke, "Judul, tanggal, lokasi, dan uraian wajib diisi.");
   }
 
+  if (ke.startsWith("/kelola") && !tamanBacaId) {
+    kembali(ke, "Pilih taman baca terkait — pengelola wajib menautkan berita acara ke taman baca yang dikelola.");
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
