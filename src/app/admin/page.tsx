@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { angka, KATEGORI_KELAS, type Ringkasan } from "@/lib/types";
+import GrafikRespons from "@/components/GrafikRespons";
 
 
 const STATUS_LABEL: Record<string, string> = {
@@ -13,7 +14,7 @@ const STATUS_LABEL: Record<string, string> = {
 export default async function AdminRingkasan() {
   const supabase = await createClient();
 
-  const [{ data: stat }, { data: ringkasRaw }, { count: pengajuanBaru }, { count: tbMenunggu }] =
+  const [{ data: stat }, { data: ringkasRaw }, { count: pengajuanBaru }, { count: tbMenunggu }, { data: respons }, { data: kecamatan }] =
     await Promise.all([
       supabase.rpc("statistik_survei", { p_periode: null }),
       supabase.rpc("tkm_ringkasan"),
@@ -25,6 +26,8 @@ export default async function AdminRingkasan() {
         .from("taman_baca")
         .select("*", { count: "exact", head: true })
         .eq("status_verifikasi", "menunggu"),
+      supabase.from("respons_survei").select("wilayah_id, demografi").eq("status", "valid"),
+      supabase.from("wilayah").select("id, nama").eq("tipe", "kecamatan").order("nama"),
     ]);
 
   const r = (ringkasRaw?.[0] as Ringkasan) ?? null;
@@ -59,6 +62,11 @@ export default async function AdminRingkasan() {
           </Link>
         </div>
       </div>
+
+      <GrafikRespons
+        rows={(respons ?? []) as { wilayah_id: string | null; demografi: Record<string, string> | null }[]}
+        kecamatan={(kecamatan ?? []) as { id: string; nama: string }[]}
+      />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
