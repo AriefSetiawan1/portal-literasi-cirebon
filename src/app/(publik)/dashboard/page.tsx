@@ -151,7 +151,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
         <>
           {r.label && (
             <p className="mt-4 rounded-lg border border-amber-900/60 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
-              {r.label} — n = {r.n}. Gunakan angka ini sebagai indikasi awal, bukan kesimpulan.
+              {r.label}. Gunakan angka ini sebagai indikasi awal, bukan kesimpulan.
             </p>
           )}
 
@@ -169,7 +169,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
                 </span>
               </div>
               <p className="mt-3 text-xs text-slate-500">
-                n = {r.n} responden valid · skala 0–100
+                skala 0–100
               </p>
             </div>
             <div className="card">

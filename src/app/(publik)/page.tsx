@@ -69,8 +69,8 @@ export default async function Beranda() {
           </p>
           <p className="mt-2 text-xs text-slate-500">
             {r && r.n > 0
-              ? `${r.kategori ?? "—"} · n = ${r.n} responden valid`
-              : r ? "n = 0 · Belum ada respons valid" : "Data belum tersedia"}
+              ? `${r.kategori ?? "—"}`
+              : r ? "Belum ada respons valid" : "Data belum tersedia"}
           </p>
           {r && r.n < 30 && <p className="mt-2 text-sm">Sampel terbatas (belum representatif)</p>}
         </div>
