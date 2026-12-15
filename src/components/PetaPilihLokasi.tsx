@@ -5,17 +5,18 @@ import "leaflet/dist/leaflet.css";
 
 type Kec = { id: string; nama: string };
 type Hasil = { label: string; lat: number; lng: number };
+type Awal = { lat?: number | null; lng?: number | null; alamat?: string | null; kecamatan_id?: string | null };
 
-export default function PetaPilihLokasi({ kecamatan }: { kecamatan: Kec[] }) {
+export default function PetaPilihLokasi({ kecamatan, awal }: { kecamatan: Kec[]; awal?: Awal }) {
   const divRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("leaflet").Map | null>(null);
   const pinRef = useRef<import("leaflet").Marker | null>(null);
   const pasangRef = useRef<(la: number, ln: number) => void>(() => {});
 
-  const [lat, setLat] = useState("");
-  const [lng, setLng] = useState("");
-  const [alamat, setAlamat] = useState("");
-  const [kecId, setKecId] = useState("");
+  const [lat, setLat] = useState(awal?.lat != null ? String(awal.lat) : "");
+  const [lng, setLng] = useState(awal?.lng != null ? String(awal.lng) : "");
+  const [alamat, setAlamat] = useState(awal?.alamat ?? "");
+  const [kecId, setKecId] = useState(awal?.kecamatan_id ?? "");
   const [cari, setCari] = useState("");
   const [hasil, setHasil] = useState<Hasil[]>([]);
   const [status, setStatus] = useState("Klik peta atau geser pin untuk menandai lokasi.");
@@ -76,6 +77,19 @@ export default function PetaPilihLokasi({ kecamatan }: { kecamatan: Kec[] }) {
 
       pasangRef.current = pasang;
       map.on("click", (e) => pasang(e.latlng.lat, e.latlng.lng));
+
+      if (awal?.lat != null && awal?.lng != null) {
+        setStatus("Pin menandai lokasi tersimpan — klik peta atau geser pin untuk memindahkan.");
+        const m = L.marker([awal.lat, awal.lng], { icon: ikon, draggable: true }).addTo(map);
+        m.on("dragend", () => {
+          const p = m.getLatLng();
+          setLat(p.lat.toFixed(6));
+          setLng(p.lng.toFixed(6));
+          reverse(p.lat, p.lng);
+        });
+        pinRef.current = m;
+        map.setView([awal.lat, awal.lng], 13);
+      }
     })();
 
     return () => {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { simpanTB, verifikasiTB } from "./actions";
+import PetaPilihLokasi from "@/components/PetaPilihLokasi";
 
 
 type TB = {
@@ -63,58 +64,7 @@ export default async function TamanBacaPage({
           </label>
           <input id="nama" name="nama" className="input" defaultValue={sedang?.nama} required />
         </div>
-        <div>
-          <label className="label" htmlFor="kecamatan_id">
-            Kecamatan
-          </label>
-          <select
-            id="kecamatan_id"
-            name="kecamatan_id"
-            className="input"
-            defaultValue={sedang?.kecamatan_id ?? ""}
-          >
-            <option value="">—</option>
-            {kecamatan.map((k) => (
-              <option key={k.id} value={k.id}>
-                {k.nama}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="sm:col-span-2">
-          <label className="label" htmlFor="alamat">
-            Alamat
-          </label>
-          <input id="alamat" name="alamat" className="input" defaultValue={sedang?.alamat ?? ""} />
-        </div>
-        <div>
-          <label className="label" htmlFor="lat">
-            Latitude
-          </label>
-          <input
-            id="lat"
-            name="lat"
-            type="number"
-            step="0.000001"
-            className="input"
-            defaultValue={sedang?.lat ?? ""}
-            placeholder="-6.732000"
-          />
-        </div>
-        <div>
-          <label className="label" htmlFor="lng">
-            Longitude
-          </label>
-          <input
-            id="lng"
-            name="lng"
-            type="number"
-            step="0.000001"
-            className="input"
-            defaultValue={sedang?.lng ?? ""}
-            placeholder="108.552300"
-          />
-        </div>
+        <PetaPilihLokasi key={sedang?.id ?? "baru"} kecamatan={kecamatan} awal={sedang} />
         <div className="sm:col-span-2">
           <label className="label" htmlFor="deskripsi">
             Deskripsi singkat

@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   reactCompiler: true,
   devIndicators: false,
+  // Akses dev lewat IP LAN/loopback (127.0.0.1) supaya chunk & HMR tidak diblokir.
+  allowedDevOrigins: ["127.0.0.1", "26.186.213.184"],
   // Windows dev: avoid spawning a static-paths child process for dynamic routes.
   experimental: { workerThreads: process.platform === "win32" && process.env.NODE_ENV === "development" },
   turbopack: {
