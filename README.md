@@ -1,9 +1,106 @@
-# Portal Literasi Kabupaten Cirebon
+# LENTERA — Portal Literasi Kabupaten Cirebon
 
-Website informasi literasi, survei TKM, peta taman baca, dan berita acara.
-Stack: **Next.js 16 (App Router) + Supabase (Postgres, Auth, Storage, RLS)**.
+**LENTERA (Layanan Peta Taman Baca dan Acara Literasi)** Kabupaten Cirebon adalah portal web
+literasi untuk **Dinas Perpustakaan dan Kearsipan (Dispusip) Kabupaten Cirebon**: menyajikan hasil **Survei Tingkat Kegemaran Membaca (TKM)**, **Peta Literasi** taman baca,
+**berita acara** kegiatan literasi, serta panel **admin** dan **pengelola** untuk mengelola
+data, instrumen survei, pengajuan, dan akun.
 
-## Isi
+Dibangun dengan **Next.js 16 (App Router) + Supabase (Postgres, Auth, Storage, RLS)** dan
+Tailwind CSS 4. Seluruh aturan akses ditegakkan di database (RLS/RPC), bukan hanya di UI.
+
+## Fitur utama
+
+### Publik
+
+| Halaman | Isi |
+|---|---|
+| `/` | Beranda: ringkasan TKM, IPM, jumlah taman baca terverifikasi, tautan layanan |
+| `/survei` | Survei TKM anonim (10–15 menit); jawaban disimpan lewat `rpc('kirim_survei')` |
+| `/dashboard` | Dashboard publik TKM: sub-indeks, sebaran per kecamatan, tren; filter wilayah, usia, jenis kelamin, pendidikan, pekerjaan |
+| `/peta` | Peta Literasi (Leaflet + OpenStreetMap): titik taman baca terverifikasi, kegiatan, berita acara |
+| `/berita-acara` | Daftar & detail berita acara literasi |
+| `/login` | Masuk untuk pengelola dan admin |
+
+### Pengelola taman baca (`/kelola`)
+
+- Mengajukan **data baru** atau **perubahan** taman baca/kegiatan lewat form pengajuan.
+- Form pengajuan memakai **pemilih lokasi peta**: klik peta atau geser pin, cari nama
+  tempat, alamat & kecamatan terisi otomatis lewat reverse geocode.
+- Memilih taman baca yang sudah ada pada "Ubah data yang sudah ada" otomatis mengisi
+  kolom form (nama, alamat, kecamatan, koordinat, deskripsi).
+- Mengelola berita acara untuk taman baca yang dikelolanya.
+
+### Admin Dispusip (`/admin`)
+
+- Dashboard ringkasan: total respons, jumlah tersaring, pengajuan menunggu, taman baca
+  menunggu verifikasi, nilai TKM internal, respons per status, serta grafik
+  **sebaran responden per kecamatan**, **komposisi jenis kelamin**, dan **rentang usia**.
+- **Data survei**: meninjau respons, status, catatan admin.
+- **Instrumen**: menyunting pertanyaan/opsi, membuat versi baru, membatalkan versi.
+- **Pengajuan**: menyetujui/menolak pengajuan data baru atau perubahan.
+- **Taman baca**: tambah/ubah data taman baca dengan pemilih lokasi peta.
+- **Berita acara**: menulis berita acara (opsional ditautkan ke taman baca).
+- **Akun**: membuat dan mengaktifkan/menonaktifkan akun pengelola/admin.
+
+## Peran pengguna
+
+| Peran | Akses |
+|---|---|
+| **anon** | Hanya baca data publik: wilayah, instrumen aktif, taman baca terverifikasi, berita acara terpublikasi, agregat statistik lewat RPC. Tidak punya grant ke `respons_survei`, `jawaban_respons`, `hasil_skor`. |
+| **pengelola** | Hanya taman baca yang terhubung lewat `pengelola_taman_baca`; mengajukan data dan mengelola berita acara taman baca miliknya. |
+| **admin** | Seluruh data dan seluruh menu panel admin. |
+
+Akun berstatus **nonaktif** (`profiles.is_active = false`) ditolak saat login dan di
+middleware sesi: sesi lama dihapus lalu diarahkan ke `/login?pesan=nonaktif`.
+
+## Teknologi
+
+- **Framework**: Next.js 16 App Router, React 19, TypeScript
+- **Database & Auth**: Supabase (Postgres + Row Level Security, Supabase Auth via `@supabase/ssr`)
+- **UI**: Tailwind CSS 4, font Plus Jakarta Sans; palet teal `#0F5E5C`, aksen amber `#F2A93B`, kanvas `#FAF8F3`
+- **Peta**: Leaflet 1.9 + tile OpenStreetMap; geocoding lewat proxy server `/api/geocode` (Nominatim)
+- **Validasi**: Zod
+- **Grafik**: komponen SVG/CSS bawaan (tanpa library chart tambahan)
+- **Paket manager**: pnpm
+
+## Tangkapan layar
+
+| Beranda | Dashboard publik | Peta Literasi |
+|---|---|---|
+| ![Beranda](docs/shots/beranda.png) | ![Dashboard](docs/shots/dashboard.png) | ![Peta](docs/shots/peta-titik.png) |
+
+| Survei | Berita acara | Login |
+|---|---|---|
+| ![Survei](docs/shots/survei.png) | ![Berita acara](docs/shots/berita.png) | ![Login](docs/shots/login.png) |
+
+## Struktur repositori
+
+```
+src/
+  app/
+    (publik)/        beranda, survei, dashboard, peta, berita acara, login
+    admin/           panel admin: dashboard, respons, instrumen, pengajuan,
+                     taman baca, berita acara, akun
+    kelola/          panel pengelola: pengajuan, berita acara
+    api/geocode/     proxy geocoding & reverse geocoding (Nominatim)
+    auth/signout/    route keluar
+  components/        DashboardShell, PetaPilihLokasi, BeritaAcaraAdmin, GrafikRespons, ...
+  lib/
+    supabase/        client server/browser, middleware sesi
+    actions/         server action bersama (berita acara)
+    auth.ts          profilSaya, wajibAdmin, wajibPengelola
+    types.ts         tipe & konstanta bersama
+db/
+  migrations/        skema, RLS, scoring/TKM, seed wilayah & instrumen (idempoten)
+  seed_instrumen.py  generator seed kuesioner
+  erd.py             generator ERD → docs/erd.html
+  test/              uji rumus skor + RLS (Postgres Docker)
+scripts/
+  migrate.mjs        menjalankan migrasi SQL (pnpm db:push)
+  seed-admin.mjs     membuat akun admin pertama (pnpm db:admin)
+docs/                ERD dan tangkapan layar
+supabase/            konfigurasi Supabase CLI untuk pengembangan lokal
+```
 
 | Bagian | Lokasi |
 |---|---|
@@ -77,6 +174,8 @@ Hentikan dengan `npx supabase stop` (tanpa `--no-backup` agar data tersimpan).
 |---|---|
 | `pnpm dev` | server pengembangan |
 | `pnpm build` | build produksi |
+| `pnpm start` | server produksi |
+| `pnpm lint` | ESLint |
 | `pnpm typecheck` | cek TypeScript |
 | `pnpm db:push` | jalankan migrasi SQL |
 | `pnpm db:admin` | buat akun admin |
@@ -93,6 +192,7 @@ Hentikan dengan `npx supabase stop` (tanpa `--no-backup` agar data tersimpan).
   saja, tidak pernah baris mentah.
 - **pengelola**: hanya taman baca yang terhubung lewat `pengelola_taman_baca`.
 - **admin**: seluruh data.
+- Pengelola wajib menautkan berita acara ke taman baca yang dikelolanya (validasi server + RLS).
 
 ## Rumus TKM (server-side, `db/migrations/0003_scoring.sql`)
 
