@@ -21,17 +21,9 @@ export default function PengajuanForm({ tbMilik, kecamatan }: { tbMilik: TB[]; k
 
   return (
     <form action={ajukanData} className="card grid gap-3 sm:grid-cols-2">
-      <h3 className="text-sm font-semibold sm:col-span-2">Pengajuan baru</h3>
+      <h3 className="text-sm font-semibold sm:col-span-2">Pengajuan taman baca</h3>
 
-      <div>
-        <label className="label" htmlFor="tipe">
-          Jenis data
-        </label>
-        <select id="tipe" name="tipe" className="input" defaultValue="taman_baca">
-          <option value="taman_baca">Taman baca</option>
-          <option value="kegiatan">Kegiatan literasi</option>
-        </select>
-      </div>
+      <input type="hidden" name="tipe" value="taman_baca" />
       <div>
         <label className="label" htmlFor="target_id">
           Ubah data yang sudah ada (opsional)

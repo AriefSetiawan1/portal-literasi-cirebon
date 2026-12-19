@@ -3,7 +3,8 @@ import DashboardShell, { type MenuItem } from "@/components/DashboardShell";
 
 const MENU: MenuItem[] = [
   { href: "/kelola", label: "Dashboard" },
-  { href: "/kelola/pengajuan", label: "Ajukan data" },
+  { href: "/kelola/kegiatan", label: "Kegiatan" },
+  { href: "/kelola/pengajuan", label: "Ajukan taman baca" },
   { href: "/kelola/berita-acara", label: "Berita acara" },
 ];
 
