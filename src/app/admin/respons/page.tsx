@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { tandaiRespons } from "./actions";
 
 
 const LABEL: Record<string, string> = {
@@ -48,8 +47,8 @@ export default async function ResponsPage({
       <div>
         <h2 className="text-lg font-semibold">Data survei</h2>
         <p className="mt-1 text-sm text-slate-500">
-          Akses detail jawaban individu dibatasi di sini, tidak di dashboard. Jangan pernah
-          menampilkan jawaban individu ke publik.
+          Halaman ini hanya untuk melihat detail jawaban responden; status respons tidak diubah
+          dari sini. Jangan pernah menampilkan jawaban individu ke publik.
         </p>
       </div>
 
@@ -120,25 +119,12 @@ export default async function ResponsPage({
                     {h ? h.tkm_individu : "—"}
                   </td>
                   <td className="py-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <Link
-                        href={`/admin/respons/${r.id}`}
-                        className="rounded border border-slate-700 px-2 py-0.5 text-xs text-slate-300 hover:border-slate-500"
-                      >
-                        Detail
-                      </Link>
-                      <form action={tandaiRespons}>
-                        <input type="hidden" name="id" value={r.id} />
-                        <input
-                          type="hidden"
-                          name="status"
-                          value={r.status === "perlu_pemeriksaan" ? "valid" : "perlu_pemeriksaan"}
-                        />
-                        <button className="rounded border border-slate-700 px-2 py-0.5 text-xs text-slate-400 hover:border-slate-500">
-                          {r.status === "perlu_pemeriksaan" ? "Tandai valid" : "Perlu periksa"}
-                        </button>
-                      </form>
-                    </div>
+                    <Link
+                      href={`/admin/respons/${r.id}`}
+                      className="rounded border border-slate-700 px-2 py-0.5 text-xs text-slate-300 hover:border-slate-500"
+                    >
+                      Detail
+                    </Link>
                   </td>
                 </tr>
               );
