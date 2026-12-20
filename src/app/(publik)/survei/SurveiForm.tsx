@@ -232,7 +232,7 @@ export default function SurveiForm({
             responden survei ini (usia 15 tahun atau lebih dan membaca dalam 3 bulan terakhir).
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            Jawaban tidak masuk ke perhitungan skor. Terima kasih atas waktunya.
+            Jawaban tidak disimpan. Terima kasih atas waktunya.
           </p>
         </div>
         <Link href="/" className="btn-ghost mt-6">

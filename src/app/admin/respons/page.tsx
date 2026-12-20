@@ -5,8 +5,6 @@ import { createClient } from "@/lib/supabase/server";
 const LABEL: Record<string, string> = {
   valid: "Valid",
   tidak_lengkap: "Tidak lengkap",
-  perlu_pemeriksaan: "Perlu pemeriksaan",
-  tidak_lolos_penyaring: "Tersaring",
 };
 
 type R = {

@@ -3,7 +3,7 @@
 --   Q62 reverse: mentah 4 -> final 1, jadi pasca = (9*4 + 1)/(10*4)*100 = 92.50
 -- Kasus 2 (semua minimum):  TKM 25  | pra 25  | saat 25  | pasca 32.50 | IPM 27.50
 --   Q62 reverse: mentah 1 -> final 4, jadi pasca = (9*1 + 4)/(10*4)*100 = 32.50
--- Kasus 3 (penyaring "Tidak"): tidak masuk skor sama sekali.
+-- Kasus 3 (penyaring "Tidak"): ditolak, tidak ada baris tersimpan.
 
 \set ON_ERROR_STOP on
 begin;
@@ -19,7 +19,7 @@ on conflict (id) do nothing;
 do $$
 declare
   v_inst uuid; v_kec uuid; v_kab uuid; v_usia text; v_max jsonb; v_min jsonb; v_gagal jsonb;
-  v_r uuid; h hasil_skor; v_n bigint; v_tkm numeric;
+  v_r uuid; h hasil_skor; v_n bigint; v_tkm numeric; v_jumlah bigint;
 begin
   select i.id into v_inst from instrumen i
     join periode_survei p on p.id = i.periode_id where p.status = 'aktif' limit 1;
@@ -84,15 +84,18 @@ begin
   end if;
   raise notice 'OK kasus min: TKM=% pasca=% (reverse Q62 benar)', h.tkm_individu, h.nilai_pasca;
 
-  -- ── kasus 3: penyaring gagal
-  v_r := kirim_survei(v_inst, v_gagal);
-  if (select status from respons_survei where id = v_r) <> 'tidak_lolos_penyaring' then
-    raise exception 'KASUS PENYARING: status salah';
+  -- ── kasus 3: penyaring gagal harus ditolak dan tidak disimpan
+  select count(*) into v_jumlah from respons_survei;
+  begin
+    v_r := kirim_survei(v_inst, v_gagal);
+    raise exception 'KASUS PENYARING: seharusnya ditolak';
+  exception when others then
+    if sqlerrm like 'KASUS PENYARING%' then raise; end if;
+  end;
+  if (select count(*) from respons_survei) <> v_jumlah then
+    raise exception 'KASUS PENYARING: baris tetap tersimpan';
   end if;
-  if exists (select 1 from hasil_skor where respons_id = v_r) then
-    raise exception 'KASUS PENYARING: tetap dihitung skornya';
-  end if;
-  raise notice 'OK kasus penyaring: tidak masuk perhitungan';
+  raise notice 'OK kasus penyaring: ditolak dan tidak disimpan';
 
   -- ── agregat publik
   select n, tkm into v_n, v_tkm from tkm_ringkasan(null, null, null, null, null, null, null);

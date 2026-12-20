@@ -8,8 +8,6 @@ import { aturPublikasi } from "./actions";
 const STATUS_LABEL: Record<string, string> = {
   valid: "Valid",
   tidak_lengkap: "Tidak lengkap",
-  perlu_pemeriksaan: "Perlu pemeriksaan",
-  tidak_lolos_penyaring: "Tersaring",
 };
 
 export default async function AdminRingkasan({
@@ -46,19 +44,13 @@ export default async function AdminRingkasan({
   const r = (ringkasRaw?.[0] as Ringkasan) ?? null;
   const perStatus = (stat ?? []) as { status: string; jumlah: number }[];
   const total = perStatus.reduce((a, b) => a + Number(b.jumlah), 0);
-  const tersaring = Number(perStatus.find((s) => s.status === "tidak_lolos_penyaring")?.jumlah ?? 0);
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="card">
           <p className="label">Total respons</p>
           <p className="text-3xl font-semibold tabular-nums">{total}</p>
-        </div>
-        <div className="card">
-          <p className="label">Tersaring penyaring</p>
-          <p className="text-3xl font-semibold tabular-nums">{tersaring}</p>
-          <p className="mt-1 text-xs text-slate-500">Tidak masuk perhitungan skor</p>
         </div>
         <div className="card">
           <p className="label">Pengajuan menunggu</p>
