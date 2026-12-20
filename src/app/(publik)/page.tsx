@@ -27,8 +27,23 @@ async function jumlahTb() {
   }
 }
 
+async function tampilPublik() {
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("publikasi_tkm")
+      .select("tampil_publik")
+      .eq("id", true)
+      .maybeSingle();
+    return Boolean(data?.tampil_publik);
+  } catch {
+    return false;
+  }
+}
+
 export default async function Beranda() {
-  const [r, tb] = await Promise.all([ringkas(), jumlahTb()]);
+  const [r, tb, tampil] = await Promise.all([ringkas(), jumlahTb(), tampilPublik()]);
+  const nilaiTampil = tampil && !!r && r.n > 0;
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 lg:px-8">
@@ -65,22 +80,30 @@ export default async function Beranda() {
         <div className="card">
           <p className="label">TKM Hasil Survei Portal</p>
           <p className="text-4xl font-extrabold tabular-nums text-brand">
-            {r && r.n > 0 ? angka(r.tkm) : "—"}
+            {nilaiTampil ? angka(r!.tkm) : "—"}
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            {r && r.n > 0
-              ? `${r.kategori ?? "—"}`
-              : r ? "Belum ada respons valid" : "Data belum tersedia"}
+            {nilaiTampil
+              ? `${r!.kategori ?? "—"}`
+              : tampil
+                ? r
+                  ? "Belum ada respons valid"
+                  : "Data belum tersedia"
+                : "Belum ditampilkan"}
           </p>
-          {r && r.n < 30 && <p className="mt-2 text-sm">Sampel terbatas (belum representatif)</p>}
+          {nilaiTampil && r!.n < 30 && (
+            <p className="mt-2 text-sm">Sampel terbatas (belum representatif)</p>
+          )}
         </div>
         <div className="card">
           <p className="label">Indeks Perilaku Membaca</p>
           <p className="text-4xl font-extrabold tabular-nums text-brand">
-            {r && r.n > 0 ? angka(r.ipm) : "—"}
+            {nilaiTampil ? angka(r!.ipm) : "—"}
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            Rata-rata sub-indeks pra, saat, dan pasca membaca
+            {nilaiTampil
+              ? "Rata-rata sub-indeks pra, saat, dan pasca membaca"
+              : "Belum ditampilkan"}
           </p>
         </div>
         <div className="card">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { angka, KATEGORI_KELAS, type Ringkasan } from "@/lib/types";
 import GrafikRespons from "@/components/GrafikRespons";
+import { aturPublikasi } from "./actions";
 
 
 const STATUS_LABEL: Record<string, string> = {
@@ -11,10 +12,15 @@ const STATUS_LABEL: Record<string, string> = {
   tidak_lolos_penyaring: "Tersaring",
 };
 
-export default async function AdminRingkasan() {
+export default async function AdminRingkasan({
+  searchParams,
+}: {
+  searchParams: Promise<{ pesan?: string; galat?: string }>;
+}) {
+  const sp = await searchParams;
   const supabase = await createClient();
 
-  const [{ data: stat }, { data: ringkasRaw }, { count: pengajuanBaru }, { count: tbMenunggu }, { data: respons }, { data: kecamatan }] =
+  const [{ data: stat }, { data: ringkasRaw }, { count: pengajuanBaru }, { count: tbMenunggu }, { data: respons }, { data: kecamatan }, { data: publikasi }] =
     await Promise.all([
       supabase.rpc("statistik_survei", { p_periode: null }),
       supabase.rpc("tkm_ringkasan"),
@@ -28,7 +34,14 @@ export default async function AdminRingkasan() {
         .eq("status_verifikasi", "menunggu"),
       supabase.from("respons_survei").select("wilayah_id, demografi").eq("status", "valid"),
       supabase.from("wilayah").select("id, nama").eq("tipe", "kecamatan").order("nama"),
+      supabase
+        .from("publikasi_tkm")
+        .select("tampil_publik, diubah_pada")
+        .eq("id", true)
+        .maybeSingle(),
     ]);
+
+  const tampil = Boolean(publikasi?.tampil_publik);
 
   const r = (ringkasRaw?.[0] as Ringkasan) ?? null;
   const perStatus = (stat ?? []) as { status: string; jumlah: number }[];
@@ -61,6 +74,39 @@ export default async function AdminRingkasan() {
             Kelola →
           </Link>
         </div>
+      </div>
+
+      {sp.galat && (
+        <p className="rounded-lg border border-red-900/60 bg-red-950/30 px-3 py-2 text-sm text-red-200">
+          Gagal mengubah publikasi: {sp.galat}
+        </p>
+      )}
+
+      <div className="card flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="label">Publikasi nilai TKM</p>
+          <p className="mt-1 text-sm text-slate-300">
+            {tampil
+              ? "Nilai TKM sedang ditampilkan di halaman publik."
+              : "Nilai TKM belum ditampilkan ke publik."}
+          </p>
+          {publikasi?.diubah_pada && (
+            <p className="mt-1 text-xs text-slate-500">
+              Terakhir diubah{" "}
+              {new Date(publikasi.diubah_pada).toLocaleString("id-ID", {
+                dateStyle: "medium",
+                timeStyle: "short",
+                timeZone: "Asia/Jakarta",
+              })}
+            </p>
+          )}
+        </div>
+        <form action={aturPublikasi}>
+          <input type="hidden" name="tampil" value={tampil ? "0" : "1"} />
+          <button className={tampil ? "btn-danger" : "btn-primary"}>
+            {tampil ? "Tarik dari publik" : "Setujui & tampilkan ke publik"}
+          </button>
+        </form>
       </div>
 
       <GrafikRespons

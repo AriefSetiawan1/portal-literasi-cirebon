@@ -17,7 +17,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
 
   const supabase = await createClient();
 
-  const [{ data: ringkasRaw }, { data: wilayahRaw }, { data: pertanyaanRaw }] = await Promise.all([
+  const [{ data: ringkasRaw }, { data: wilayahRaw }, { data: pertanyaanRaw }, { data: publikasi }] = await Promise.all([
     supabase.rpc("tkm_ringkasan", {
       p_periode: null,
       p_kabupaten: null,
@@ -33,7 +33,30 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
       .select("kunci, opsi_jawaban(label, urutan)")
       .eq("peran", "demografi")
       .not("kunci", "is", null),
+    supabase.from("publikasi_tkm").select("tampil_publik").eq("id", true).maybeSingle(),
   ]);
+
+  const tampil = Boolean(publikasi?.tampil_publik);
+  if (!tampil) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">Dashboard TKM</h1>
+          </div>
+          <Link href="/survei" className="btn-ghost text-xs">
+            Isi survei
+          </Link>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm text-slate-300">Nilai TKM belum ditampilkan.</p>
+          <p className="mt-1 text-xs text-slate-500">
+            Menunggu persetujuan admin untuk ditampilkan ke publik.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const r = (ringkasRaw?.[0] as Ringkasan) ?? null;
   const wilayah = (wilayahRaw ?? []) as (Wilayah & { tipe: string })[];

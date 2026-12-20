@@ -6,7 +6,7 @@ import { angka, KATEGORI_KELAS } from "@/lib/types";
 export default async function PetaPage() {
   const supabase = await createClient();
 
-  const [{ data: tbRaw }, { data: kecRaw }, { data: kegiatanRaw }] = await Promise.all([
+  const [{ data: tbRaw }, { data: kecRaw }, { data: kegiatanRaw }, { data: publikasi }] = await Promise.all([
     supabase
       .from("taman_baca")
       .select("id, nama, alamat, lat, lng, deskripsi")
@@ -22,7 +22,10 @@ export default async function PetaPage() {
       .gte("mulai", new Date().toISOString())
       .order("mulai")
       .limit(8),
+    supabase.from("publikasi_tkm").select("tampil_publik").eq("id", true).maybeSingle(),
   ]);
+
+  const tampil = Boolean(publikasi?.tampil_publik);
 
   const titik = ((tbRaw ?? []) as Titik[]).map((t) => ({
     ...t,
@@ -69,24 +72,30 @@ export default async function PetaPage() {
 
         <div className="card">
           <h2 className="text-sm font-semibold">TKM per kecamatan</h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Warna kategori mengikuti ambang 20 poin. Kecamatan tanpa respons valid tidak ditampilkan.
-          </p>
-          <ul className="mt-3 divide-y divide-slate-800 text-sm">
-            {kec.length === 0 && <li className="py-2 text-slate-500">Belum ada respons valid.</li>}
-            {kec.map((k) => (
-              <li key={k.wilayah_id} className="flex items-center justify-between gap-3 py-2.5">
-                <p className="text-slate-200">{k.nama}</p>
-                <span
-                  className={`rounded-full px-2.5 py-1 text-xs ring-1 ${
-                    KATEGORI_KELAS[k.kategori ?? ""] ?? "ring-slate-700 text-slate-400"
-                  }`}
-                >
-                  {angka(k.tkm)} · {k.kategori ?? "—"}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {tampil ? (
+            <>
+              <p className="mt-1 text-xs text-slate-500">
+                Warna kategori mengikuti ambang 20 poin. Kecamatan tanpa respons valid tidak ditampilkan.
+              </p>
+              <ul className="mt-3 divide-y divide-slate-800 text-sm">
+                {kec.length === 0 && <li className="py-2 text-slate-500">Belum ada respons valid.</li>}
+                {kec.map((k) => (
+                  <li key={k.wilayah_id} className="flex items-center justify-between gap-3 py-2.5">
+                    <p className="text-slate-200">{k.nama}</p>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs ring-1 ${
+                        KATEGORI_KELAS[k.kategori ?? ""] ?? "ring-slate-700 text-slate-400"
+                      }`}
+                    >
+                      {angka(k.tkm)} · {k.kategori ?? "—"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-3 text-sm text-slate-300">Nilai TKM belum ditampilkan.</p>
+          )}
         </div>
       </div>
 
