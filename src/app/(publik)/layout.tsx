@@ -1,14 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import NavPublik from "@/components/NavPublik";
 import { createClient } from "@/lib/supabase/server";
-
-const NAV = [
-  { href: "/", label: "Beranda" },
-  { href: "/dashboard", label: "Dashboard TKM" },
-  { href: "/peta", label: "Peta Literasi" },
-  { href: "/berita-acara", label: "Berita Acara" },
-  { href: "/survei", label: "Survei TKM" },
-];
 
 async function sesi() {
   try {
@@ -32,15 +25,21 @@ async function SesiNav() {
     <div className="flex items-center gap-2">
       {area ? (
         <>
-          <Link href={area} className="btn-ghost !px-3 !py-1.5 text-xs">
+          <Link
+            href={area}
+            className="inline-flex min-h-[40px] items-center rounded-lg bg-brand-tint px-4 py-2 text-sm font-bold text-brand transition hover:bg-line"
+          >
             Dashboard
           </Link>
           <form action="/auth/signout" method="post">
-            <button className="text-xs text-slate-500 hover:text-brand">Keluar</button>
+            <button className="px-1 text-xs font-semibold text-muted hover:text-brand">Keluar</button>
           </form>
         </>
       ) : (
-        <Link href="/login" className="btn-ghost !px-3 !py-1.5 text-xs">
+        <Link
+          href="/login"
+          className="inline-flex min-h-[40px] items-center rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
+        >
           Masuk
         </Link>
       )}
@@ -51,14 +50,14 @@ async function SesiNav() {
 export default function PublikLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <header className="border-b border-line bg-card/90 backdrop-blur sticky top-0 z-40 shadow-[0_4px_20px_-2px_rgba(15,94,92,0.06)]">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex h-14 items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2.5 shrink-0">
-              <span className="grid h-8 w-8 place-items-center rounded-md bg-brand text-white shadow-[0_2px_8px_-1px_rgba(15,94,92,0.4)]">
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 shadow-[0_1px_8px_rgba(15,94,92,0.05)] backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between gap-4 md:h-20">
+            <Link href="/" className="flex shrink-0 items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white shadow-[0_2px_8px_-1px_rgba(15,94,92,0.4)]">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-4 w-4"
+                  className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.7"
@@ -74,62 +73,46 @@ export default function PublikLayout({ children }: { children: React.ReactNode }
                   <path d="M10.5 12.5h3" />
                 </svg>
               </span>
-              <span className="text-base font-extrabold uppercase tracking-[0.08em] text-brand">
-                LENTERA
+              <span className="flex flex-col">
+                <span className="text-[1.0625rem] font-extrabold uppercase leading-none tracking-[0.08em] text-brand">
+                  LENTERA
+                </span>
+                <span className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-muted">
+                  Kab. Cirebon • Dispusip
+                </span>
               </span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1">
-              {NAV.map((n) => (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  className="rounded-md px-3 py-1.5 text-sm text-slate-400 hover:bg-brand-tint hover:text-brand"
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
+            <NavPublik />
 
-            <div className="flex items-center gap-2">
-              <Suspense
-                fallback={
-                  <Link href="/login" className="btn-ghost !px-3 !py-1.5 text-xs">
-                    Masuk
-                  </Link>
-                }
-              >
-                <SesiNav />
-              </Suspense>
-            </div>
+            <Suspense
+              fallback={
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[40px] items-center rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white"
+                >
+                  Masuk
+                </Link>
+              }
+            >
+              <SesiNav />
+            </Suspense>
           </div>
         </div>
-        <nav className="md:hidden flex gap-1 overflow-x-auto px-3 pb-2">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs text-slate-400 hover:bg-brand-tint"
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+        <NavPublik mobile />
       </header>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-slate-800 mt-16">
-        <div className="mx-auto max-w-6xl px-4 py-8 text-xs text-slate-500 space-y-1.5">
-          <p>
-            Nilai TKM pada portal ini adalah <strong className="text-slate-400">TKM Hasil Survei
-            Portal Literasi Kabupaten Cirebon</strong>, dihitung dari respons kuesioner yang masuk
-            ke portal. Bukan angka resmi Perpusnas.
+      <footer className="mt-12 border-t border-line bg-card">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-8">
+          <p className="font-semibold text-ink">
+            © 2026 LENTERA · Dinas Perpustakaan dan Kearsipan Kabupaten Cirebon
           </p>
-          <p className="font-semibold text-slate-400">
-            LENTERA — Layanan Peta Taman Baca dan Acara Literasi Kabupaten Cirebon.
+          <p className="max-w-xl leading-relaxed">
+            Nilai TKM pada portal ini adalah hasil survei Portal Literasi Kabupaten Cirebon, bukan
+            angka resmi Perpusnas.
           </p>
-          <p>Dinas Perpustakaan dan Kearsipan Kabupaten Cirebon.</p>
         </div>
       </footer>
     </>
