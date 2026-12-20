@@ -26,10 +26,6 @@ export default async function AkunPage({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Akun dan hak akses</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Akun pengelola dapat dibuat tanpa taman baca. Tanpa tautan ke taman baca, pengelola belum
-          dapat mengelola berita acara dan hanya melihat taman baca kosong di panel kelola.
-        </p>
       </div>
 
       {pesan && (

@@ -26,10 +26,6 @@ export default async function AdminBeritaAcara({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Berita acara</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Admin dapat mengelola berita acara seluruh taman baca, termasuk hasil kunjungan dinas.
-          Berita acara tidak melewati proses persetujuan.
-        </p>
       </div>
       <BeritaAcaraAdmin
         daftar={daftar}

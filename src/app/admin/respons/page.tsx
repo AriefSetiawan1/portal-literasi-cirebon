@@ -46,10 +46,6 @@ export default async function ResponsPage({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Data survei</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Halaman ini hanya untuk melihat detail jawaban responden; status respons tidak diubah
-          dari sini. Jangan pernah menampilkan jawaban individu ke publik.
-        </p>
       </div>
 
       {pesan && (

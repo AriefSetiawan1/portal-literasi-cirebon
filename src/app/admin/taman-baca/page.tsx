@@ -41,9 +41,6 @@ export default async function TamanBacaPage({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Taman baca</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Hanya data berstatus terverifikasi dan punya koordinat yang tampil di peta publik.
-        </p>
       </div>
 
       {pesan && (

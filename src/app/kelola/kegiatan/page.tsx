@@ -44,9 +44,6 @@ export default async function KegiatanPengelola({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Kegiatan literasi</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Kegiatan untuk taman baca yang Anda kelola langsung terbit tanpa persetujuan admin.
-        </p>
       </div>
       <KegiatanAdmin
         daftar={daftar}

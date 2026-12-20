@@ -40,9 +40,6 @@ export default async function PengajuanPage({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Pengajuan perubahan data</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Data taman baca dan kegiatan baru tampil publik hanya setelah disetujui.
-        </p>
       </div>
 
       {pesan && (

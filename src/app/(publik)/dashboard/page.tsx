@@ -53,9 +53,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Dashboard TKM</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            TKM Hasil Survei Portal Literasi Kabupaten Cirebon — bukan angka resmi Perpusnas.
-          </p>
         </div>
         <Link href="/survei" className="btn-ghost text-xs">
           Isi survei

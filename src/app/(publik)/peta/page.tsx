@@ -39,9 +39,6 @@ export default async function PetaPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-2xl font-semibold tracking-tight">Peta Literasi</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        Hanya taman baca berstatus terverifikasi dan memiliki koordinat yang ditampilkan.
-      </p>
 
       <div className="mt-6">
         {titik.length ? (

@@ -59,10 +59,6 @@ export default async function PengajuanPengelola({
     <div className="space-y-5">
       <div>
         <h2 className="text-lg font-semibold">Ajukan data taman baca</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Penambahan dan perubahan data taman baca wajib diverifikasi admin sebelum terbit.
-          Kegiatan literasi dikelola di menu Kegiatan.
-        </p>
       </div>
 
       {pesan && (

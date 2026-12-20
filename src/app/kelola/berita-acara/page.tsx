@@ -28,10 +28,6 @@ export default async function BeritaAcaraPengelola({
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Berita acara taman baca</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Anda hanya dapat mengelola berita acara untuk taman baca yang Anda kelola. Tidak perlu
-          persetujuan admin — publikasi langsung tayang.
-        </p>
       </div>
       <BeritaAcaraAdmin
         daftar={daftar}
