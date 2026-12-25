@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import NavPublik from "@/components/NavPublik";
 import { createClient } from "@/lib/supabase/server";
@@ -54,28 +55,17 @@ export default function PublikLayout({ children }: { children: React.ReactNode }
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4 md:h-20">
             <Link href="/" className="flex shrink-0 items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white shadow-[0_2px_8px_-1px_rgba(15,94,92,0.4)]">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2v2" />
-                  <path d="M8 5h8" />
-                  <path d="M9.5 5 8 7h8l-1.5-2" />
-                  <path d="M7.5 7h9l-1 11.5a1.5 1.5 0 0 1-1.5 1.4h-4a1.5 1.5 0 0 1-1.5-1.4Z" />
-                  <path d="M12 10v5" />
-                  <path d="M10.5 12.5h3" />
-                </svg>
-              </span>
+              <Image
+                src="/logo-portal-literasi.png"
+                alt=""
+                width={248}
+                height={131}
+                priority
+                className="h-9 w-auto"
+              />
               <span className="flex flex-col">
-                <span className="text-[1.0625rem] font-extrabold uppercase leading-none tracking-[0.08em] text-brand">
-                  LENTERA
+                <span className="text-[1.0625rem] font-extrabold leading-none tracking-[-0.01em] text-brand">
+                  Portal Literasi
                 </span>
                 <span className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-muted">
                   Kab. Cirebon • Dispusip

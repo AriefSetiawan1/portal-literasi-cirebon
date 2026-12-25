@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Ikon from "./Ikon";
@@ -38,9 +39,13 @@ export default function DashboardShell({
       <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col justify-between border-r border-line bg-card lg:flex">
         <div className="flex flex-col">
           <div className="flex h-16 items-center gap-2.5 border-b border-line px-4">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white shadow-sm">
-              <Ikon nama="book" className="h-5 w-5" />
-            </span>
+            <Image
+              src="/logo-portal-literasi.png"
+              alt=""
+              width={248}
+              height={131}
+              className="h-9 w-auto shrink-0"
+            />
             <div className="min-w-0">
               <p className="truncate text-sm font-extrabold leading-tight tracking-tight text-brand">
                 Portal Literasi
@@ -78,7 +83,7 @@ export default function DashboardShell({
 
         <div className="border-t border-line bg-canvas/60 p-4">
           <div className="flex items-center justify-between text-[11px] font-semibold">
-            <span className="text-brand">Portal LENTERA v1</span>
+            <span className="text-brand">Portal Literasi v1</span>
             <span className="inline-flex items-center gap-1 text-brand">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" />
               Aktif
@@ -97,9 +102,13 @@ export default function DashboardShell({
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-line bg-card/95 px-4 backdrop-blur md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link href={root} className="flex items-center gap-2 lg:hidden">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">
-                <Ikon nama="book" className="h-4 w-4" />
-              </span>
+              <Image
+                src="/logo-portal-literasi.png"
+                alt=""
+                width={248}
+                height={131}
+                className="h-8 w-auto"
+              />
               <span className="text-sm font-extrabold text-brand">Portal Literasi</span>
             </Link>
             <nav className="hidden items-center gap-1.5 text-xs font-semibold text-muted lg:flex">

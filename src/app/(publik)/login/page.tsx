@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import FormLogin from "./FormLogin";
 
@@ -46,19 +47,17 @@ export default async function LoginPage({
             </span>
 
             <div className="mt-1 flex items-center gap-2.5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white shadow-[0_2px_8px_-1px_rgba(15,94,92,0.4)]">
-                <Ikon className="h-5 w-5">
-                  <path d="M12 2v2" />
-                  <path d="M8 5h8" />
-                  <path d="M9.5 5 8 7h8l-1.5-2" />
-                  <path d="M7.5 7h9l-1 11.5a1.5 1.5 0 0 1-1.5 1.4h-4a1.5 1.5 0 0 1-1.5-1.4Z" />
-                  <path d="M12 10v5" />
-                  <path d="M10.5 12.5h3" />
-                </Ikon>
-              </span>
+              <Image
+                src="/logo-portal-literasi.png"
+                alt=""
+                width={248}
+                height={131}
+                priority
+                className="h-10 w-auto"
+              />
               <span className="flex flex-col text-left">
-                <span className="text-lg font-extrabold uppercase leading-tight tracking-[0.08em] text-brand">
-                  LENTERA
+                <span className="text-lg font-extrabold leading-tight tracking-[-0.01em] text-brand">
+                  Portal Literasi
                 </span>
                 <span className="text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-muted">
                   Kabupaten Cirebon
