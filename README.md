@@ -1,6 +1,6 @@
-# LENTERA — Portal Literasi Kabupaten Cirebon
+# Portal Literasi — Kabupaten Cirebon
 
-**LENTERA (Layanan Peta Taman Baca dan Acara Literasi)** Kabupaten Cirebon adalah portal web
+**Portal Literasi Kabupaten Cirebon** adalah portal web
 literasi untuk **Dinas Perpustakaan dan Kearsipan (Dispusip) Kabupaten Cirebon**. Portal ini
 menyajikan hasil **Survei Tingkat Kegemaran Membaca (TKM)**, **Peta Literasi** taman baca,
 **berita acara** kegiatan literasi, serta panel **admin** dan **pengelola** untuk mengelola
