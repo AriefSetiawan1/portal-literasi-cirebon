@@ -56,7 +56,7 @@ export default function KegiatanAdmin({
 
       {tamanBaca.length === 0 ? (
         <div className="card text-sm text-slate-500">
-          Belum terhubung ke taman baca. Minta admin Dispusip menautkan akun Anda sebelum
+          Belum terhubung ke taman baca. Minta admin Disarpus menautkan akun Anda sebelum
           menambah kegiatan.
         </div>
       ) : (

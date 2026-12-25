@@ -1,7 +1,7 @@
 # Portal Literasi — Kabupaten Cirebon
 
 **Portal Literasi Kabupaten Cirebon** adalah portal web
-literasi untuk **Dinas Perpustakaan dan Kearsipan (Dispusip) Kabupaten Cirebon**. Portal ini
+literasi untuk **Dinas Perpustakaan dan Kearsipan (Disarpus) Kabupaten Cirebon**. Portal ini
 menyajikan hasil **Survei Tingkat Kegemaran Membaca (TKM)**, **Peta Literasi** taman baca,
 **berita acara** kegiatan literasi, serta panel **admin** dan **pengelola** untuk mengelola
 data, instrumen survei, pengajuan, dan akun.
@@ -39,7 +39,7 @@ Nilai TKM di beranda dan dashboard hanya ditampilkan setelah admin mengaktifkan
 - Mengelola **kegiatan literasi** untuk taman baca yang dikelolanya.
 - Mengelola **berita acara** dan lampirannya untuk taman baca yang dikelolanya.
 
-### Admin Dispusip (`/admin`)
+### Admin Disarpus (`/admin`)
 
 - Dashboard ringkasan: total respons, jumlah tersaring, pengajuan menunggu, taman baca
   menunggu verifikasi, nilai TKM internal, respons per status, serta grafik sebaran responden

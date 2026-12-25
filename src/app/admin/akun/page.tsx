@@ -60,7 +60,7 @@ export default async function AkunPage({
           </label>
           <select id="role" name="role" className="input" defaultValue="pengelola">
             <option value="pengelola">Pengelola taman baca</option>
-            <option value="admin">Admin Dispusip</option>
+            <option value="admin">Admin Disarpus</option>
           </select>
         </div>
         <div>

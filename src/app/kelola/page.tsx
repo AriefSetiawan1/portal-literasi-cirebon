@@ -194,7 +194,7 @@ export default async function KelolaRingkasan() {
 
           {tb.length === 0 ? (
             <div className="mt-4 rounded-xl bg-canvas p-4 text-sm text-muted">
-              Belum terhubung ke taman baca. Hubungi admin Dispusip.
+              Belum terhubung ke taman baca. Hubungi admin Disarpus.
             </div>
           ) : (
             <ul className="mt-4 divide-y divide-line">

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 // Proksi Nominatim (OpenStreetMap) dari server: User-Agent wajib & laju 1 req/detik.
-const UA = "LENTERA-PortalLiterasi-Cirebon/0.1 (Dispusip Kabupaten Cirebon)";
+const UA = "PortalLiterasi-Cirebon/0.1 (Disarpus Kabupaten Cirebon)";
 const VIEWBOX = "108.20,-6.30,109.05,-7.10"; // lon_min,lat_max,lon_max,lat_min (sekitar Kabupaten Cirebon)
 
 let terakhir = 0;

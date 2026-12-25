@@ -175,7 +175,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
             </p>
           )}
 
-          <div className="mt-6 grid gap-4 md:grid-cols-4">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             <div className="card md:col-span-2">
               <p className="label">Nilai TKM</p>
               <div className="flex items-baseline gap-3">
@@ -196,12 +196,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
               <p className="label">IPM</p>
               <p className="text-3xl font-semibold tabular-nums">{angka(r.ipm)}</p>
               <p className="mt-2 text-xs text-slate-500">Indeks Perilaku Membaca</p>
-            </div>
-            <div className="card">
-              <p className="label">Sumber data</p>
-              <p className="text-xs leading-relaxed text-slate-400">
-                Kuesioner portal · 71 soal · dihitung otomatis dari respons valid.
-              </p>
             </div>
           </div>
 
@@ -228,12 +222,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
           </div>
         </>
       )}
-
-      <p className="mt-8 text-xs leading-relaxed text-slate-600">
-        Angka dihitung dari respons yang lolos pertanyaan penyaring (usia 15+ dan membaca dalam 3
-        bulan terakhir) dan mengisi seluruh pertanyaan wajib. Hasil per kelompok dengan n kurang
-        dari 30 diberi label sampel terbatas.
-      </p>
     </div>
   );
 }

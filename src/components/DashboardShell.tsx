@@ -51,7 +51,7 @@ export default function DashboardShell({
                 Portal Literasi
               </p>
               <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-                {role === "admin" ? "Dispusip Kab. Cirebon" : "Pengelola TBM"}
+                {role === "admin" ? "Disarpus Kab. Cirebon" : "Pengelola TBM"}
               </p>
             </div>
           </div>

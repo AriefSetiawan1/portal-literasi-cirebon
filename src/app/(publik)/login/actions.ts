@@ -34,7 +34,7 @@ export async function masuk(_prev: string | null, formData: FormData): Promise<s
 
   if (profil?.is_active === false) {
     await supabase.auth.signOut();
-    return "Akun Anda belum diaktifkan admin Dispusip.";
+    return "Akun Anda belum diaktifkan admin Disarpus.";
   }
 
   // Tanpa ?next=, arahkan langsung ke area sesuai peran.

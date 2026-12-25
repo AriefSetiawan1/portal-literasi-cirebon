@@ -100,7 +100,7 @@ const LAYANAN = [
     ikon: "clipboard",
     judul: "Survei TKM",
     deskripsi:
-      "Sampaikan kebiasaan membaca Anda untuk mendukung perencanaan program literasi Dispusip yang tepat sasaran dan inklusif.",
+      "Sampaikan kebiasaan membaca Anda untuk mendukung perencanaan program literasi Disarpus yang tepat sasaran dan inklusif.",
     cta: "Mulai Mengisi Survei",
     aksen: "accent",
   },

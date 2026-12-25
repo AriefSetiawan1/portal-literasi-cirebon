@@ -68,7 +68,7 @@ export default function PublikLayout({ children }: { children: React.ReactNode }
                   Portal Literasi
                 </span>
                 <span className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-muted">
-                  Kab. Cirebon • Dispusip
+                  Kab. Cirebon • Disarpus
                 </span>
               </span>
             </Link>
@@ -97,7 +97,7 @@ export default function PublikLayout({ children }: { children: React.ReactNode }
       <footer className="mt-12 border-t border-line bg-card">
         <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-8">
           <p className="font-semibold text-ink">
-            © 2026 LENTERA · Dinas Perpustakaan dan Kearsipan Kabupaten Cirebon
+            © 2026 Portal Literasi · Dinas Perpustakaan dan Kearsipan Kabupaten Cirebon
           </p>
           <p className="max-w-xl leading-relaxed">
             Nilai TKM pada portal ini adalah hasil survei Portal Literasi Kabupaten Cirebon, bukan

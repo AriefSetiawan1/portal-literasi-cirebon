@@ -10,11 +10,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "LENTERA — Kabupaten Cirebon",
-    template: "%s · LENTERA",
+    default: "Portal Literasi — Kabupaten Cirebon",
+    template: "%s · Portal Literasi",
   },
   description:
-    "LENTERA (Layanan Peta Taman Baca dan Acara Literasi) Kabupaten Cirebon: dashboard TKM hasil survei, peta taman baca, kegiatan literasi, dan berita acara.",
+    "Portal Literasi Kabupaten Cirebon: dashboard TKM hasil survei, peta taman baca, kegiatan literasi, dan berita acara.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

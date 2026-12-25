@@ -25,7 +25,7 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string; pesan?: string }>;
 }) {
   const { next, pesan } = await searchParams;
-  const pesanAwal = pesan === "nonaktif" ? "Akun Anda dinonaktifkan admin Dispusip." : null;
+  const pesanAwal = pesan === "nonaktif" ? "Akun Anda dinonaktifkan admin Disarpus." : null;
 
   return (
     <div className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden">
@@ -87,7 +87,7 @@ export default async function LoginPage({
             <div className="text-left">
               <p className="text-xs font-semibold text-ink">Pemberitahuan Publik</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                Halaman ini khusus untuk administrator Dispusip dan pengelola Taman Bacaan
+                Halaman ini khusus untuk administrator Disarpus dan pengelola Taman Bacaan
                 Masyarakat (TBM) terdaftar. Publik dan warga umum dapat mengisi survei atau
                 mengakses data publik tanpa perlu login.
               </p>
@@ -97,7 +97,7 @@ export default async function LoginPage({
           <div className="mt-5 text-center">
             <p className="text-sm text-muted">
               Butuh akses pengelola TBM?{" "}
-              <span className="font-semibold text-brand">Hubungi Sekretariat Dispusip.</span>
+              <span className="font-semibold text-brand">Hubungi Sekretariat Disarpus.</span>
             </p>
           </div>
         </div>
