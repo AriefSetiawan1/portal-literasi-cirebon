@@ -12,6 +12,10 @@ export type Titik = {
   deskripsi: string | null;
 };
 
+function esc(s: string) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
 export default function MapClient({ titik }: { titik: Titik[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<unknown>(null);
@@ -38,15 +42,38 @@ export default function MapClient({ titik }: { titik: Titik[] }) {
         iconSize: [14, 14],
         iconAnchor: [7, 7],
       });
+      const ikonKelompok = (jumlah: number) =>
+        L.divIcon({
+          className: "",
+          html: `<div style="min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#0f5e5c;border:2px solid #e6f3f2;box-shadow:0 0 0 3px rgba(15,94,92,.22);color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center">${jumlah}</div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        });
 
+      const kelompok = new Map<string, Titik[]>();
       titik.forEach((t) => {
-        L.marker([t.lat, t.lng], { icon: ikon })
+        const kunci = `${t.lat.toFixed(6)},${t.lng.toFixed(6)}`;
+        kelompok.set(kunci, [...(kelompok.get(kunci) ?? []), t]);
+      });
+
+      kelompok.forEach((items) => {
+        const t = items[0];
+        const popup =
+          (items.length > 1
+            ? `<div style="margin-bottom:6px;font-weight:700">${items.length} taman baca di lokasi ini</div>`
+            : "") +
+          items
+            .map(
+              (x) =>
+                `<div style="margin-bottom:6px"><strong>${esc(x.nama)}</strong><br/>${esc(x.alamat ?? "")}${
+                  x.deskripsi ? `<br/><span style="color:#64748b">${esc(x.deskripsi)}</span>` : ""
+                }</div>`,
+            )
+            .join("");
+
+        L.marker([t.lat, t.lng], { icon: items.length > 1 ? ikonKelompok(items.length) : ikon })
           .addTo(map!)
-          .bindPopup(
-            `<strong>${t.nama}</strong><br/>${t.alamat ?? ""}${
-              t.deskripsi ? `<br/><span style="color:#64748b">${t.deskripsi}</span>` : ""
-            }`,
-          );
+          .bindPopup(popup);
       });
 
       if (titik.length) {

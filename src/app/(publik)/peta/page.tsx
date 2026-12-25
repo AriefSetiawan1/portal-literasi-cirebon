@@ -58,7 +58,7 @@ export default async function PetaPage() {
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <h2 className="text-sm font-semibold">Taman baca terverifikasi</h2>
+          <h2 className="text-sm font-semibold">Taman baca terverifikasi ({titik.length})</h2>
           <ul className="mt-3 divide-y divide-slate-800 text-sm">
             {titik.length === 0 && <li className="py-2 text-slate-500">Belum ada data.</li>}
             {titik.map((t) => (
