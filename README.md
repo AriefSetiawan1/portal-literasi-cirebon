@@ -18,12 +18,12 @@ Tailwind CSS 4. Seluruh aturan akses ditegakkan di database (RLS/RPC), bukan han
 | `/` | Beranda: hero, statistik wilayah, dua kartu **TKM** dan **IPM** (mengikuti flag publikasi), layanan utama, serta berita acara terbaru |
 | `/survei` | Survei TKM anonim: penyaring kelayakan, demografi, kebiasaan membaca, lalu blok **Pra Membaca**, **Saat Membaca**, dan **Pasca Membaca**. Draf jawaban disimpan sementara di `sessionStorage` |
 | `/dashboard` | Dashboard TKM publik: nilai TKM, IPM, tiga sub-indeks, filter kecamatan, kelompok usia, jenis kelamin, pendidikan, dan pekerjaan |
-| `/peta` | Peta Literasi (Leaflet + OpenStreetMap): titik taman baca terverifikasi, daftar taman baca, TKM per kecamatan, dan kegiatan literasi mendatang |
+| `/peta` | Peta Literasi (Leaflet + OpenStreetMap): titik taman baca terverifikasi, daftar taman baca, dan kegiatan literasi mendatang |
 | `/berita-acara` | Daftar berita acara terpublikasi |
 | `/berita-acara/[id]` | Detail berita acara: informasi kegiatan, uraian, lampiran gambar/berkas, dan status publikasi |
 | `/login` | Masuk untuk pengelola dan admin |
 
-Nilai TKM di beranda, dashboard, dan peta hanya ditampilkan setelah admin mengaktifkan
+Nilai TKM di beranda dan dashboard hanya ditampilkan setelah admin mengaktifkan
 `publikasi_tkm.tampil_publik`. Sebelum itu halaman publik menampilkan status
 **"Nilai TKM belum ditampilkan"**.
 
