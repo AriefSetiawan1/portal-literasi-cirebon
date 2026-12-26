@@ -1,7 +1,8 @@
 -- db/test/02_scoring_test.sql — uji rumus terhadap hitungan manual
--- Kasus 1 (semua maksimum):  TKM 100 | pra 100 | saat 100 | pasca 92.50 | IPM 97.50
+-- Rumus TKM: 0.15·pra + 0.50·saat + 0.35·pasca
+-- Kasus 1 (semua maksimum):  TKM 97.38 | pra 100 | saat 100 | pasca 92.50 | IPM 97.50
 --   Q62 reverse: mentah 4 -> final 1, jadi pasca = (9*4 + 1)/(10*4)*100 = 92.50
--- Kasus 2 (semua minimum):  TKM 25  | pra 25  | saat 25  | pasca 32.50 | IPM 27.50
+-- Kasus 2 (semua minimum):  TKM 27.63 | pra 25  | saat 25  | pasca 32.50 | IPM 27.50
 --   Q62 reverse: mentah 1 -> final 4, jadi pasca = (9*1 + 4)/(10*4)*100 = 32.50
 -- Kasus 3 (penyaring "Tidak"): ditolak, tidak ada baris tersimpan.
 
@@ -64,7 +65,7 @@ begin
   -- ── kasus 1
   v_r := kirim_survei(v_inst, v_max);
   select * into h from hasil_skor where respons_id = v_r;
-  if h.tkm_individu <> 100 or h.nilai_pra <> 100 or h.nilai_saat <> 100
+  if h.tkm_individu <> 97.38 or h.nilai_pra <> 100 or h.nilai_saat <> 100
      or h.nilai_pasca <> 92.50 or h.ipm <> 97.50 then
     raise exception 'KASUS MAX salah: tkm=% pra=% saat=% pasca=% ipm=%',
       h.tkm_individu, h.nilai_pra, h.nilai_saat, h.nilai_pasca, h.ipm;
@@ -77,7 +78,7 @@ begin
   -- ── kasus 2
   v_r := kirim_survei(v_inst, v_min);
   select * into h from hasil_skor where respons_id = v_r;
-  if h.tkm_individu <> 25 or h.nilai_pra <> 25 or h.nilai_saat <> 25
+  if h.tkm_individu <> 27.63 or h.nilai_pra <> 25 or h.nilai_saat <> 25
      or h.nilai_pasca <> 32.50 or h.ipm <> 27.50 then
     raise exception 'KASUS MIN salah: tkm=% pra=% saat=% pasca=% ipm=%',
       h.tkm_individu, h.nilai_pra, h.nilai_saat, h.nilai_pasca, h.ipm;
@@ -100,7 +101,7 @@ begin
   -- ── agregat publik
   select n, tkm into v_n, v_tkm from tkm_ringkasan(null, null, null, null, null, null, null);
   if v_n <> 2 then raise exception 'AGREGAT: n=% seharusnya 2', v_n; end if;
-  if v_tkm <> 62.50 then raise exception 'AGREGAT: tkm=% seharusnya 62.50', v_tkm; end if;
+  if v_tkm <> 62.51 then raise exception 'AGREGAT: tkm=% seharusnya 62.51', v_tkm; end if;
   raise notice 'OK agregat: n=% tkm=%', v_n, v_tkm;
 
   select r.demografi->>'usia' into v_usia

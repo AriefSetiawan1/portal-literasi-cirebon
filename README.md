@@ -233,20 +233,20 @@ Hentikan dengan `npx supabase stop` (tanpa `--no-backup` agar data tersimpan).
 - Pengelola wajib menautkan kegiatan dan berita acara ke taman baca yang dikelolanya (validasi
   server + RLS).
 
-## Rumus TKM (server-side, `db/migrations/0003_scoring.sql`)
+## Rumus TKM (server-side, `db/migrations/0017_rumus_tkm_fase.sql`)
 
 ```
 nilai_X        = (skor_X / 4) × 100
-TKM_individu   = 0.30·FM + 0.30·DM + 0.40·JBB
 pra/saat/pasca = Σ skor dimensi / (jumlah item × 4) × 100
+TKM_individu   = 0.15·Pra + 0.50·Saat + 0.35·Pasca
 IPM            = rata-rata tiga sub-indeks
 ```
 
 Reverse scoring: `skor_final = (skala_max + 1) − skor_mentah` untuk item bertanda `is_reverse`
 (saat ini hanya Q62). Kedua nilai disimpan supaya bisa diaudit.
 
-Kategori 5 pita 20 poin. Bobot + interval disimpan di `rule_version` beserta `snapshot`
-instrumen, sehingga mengubah bobot tidak mengubah hasil periode lama. Kelompok dengan jumlah
+Kategori 5 pita 20 poin. Bobot + interval disimpan di `rule_version`; migrasi 0017 mengganti
+bobot ke rumus fase dan menghitung ulang `hasil_skor` yang tersimpan. Kelompok dengan jumlah
 responden di bawah `min_responden_n` (30) diberi label **sampel terbatas**.
 
 ## Uji
