@@ -97,7 +97,14 @@ export default async function LoginPage({
           <div className="mt-5 text-center">
             <p className="text-sm text-muted">
               Butuh akses pengelola TBM?{" "}
-              <span className="font-semibold text-brand">Hubungi Sekretariat Disarpus.</span>
+              <a
+                href="https://www.instagram.com/disarpuscrb/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand hover:underline"
+              >
+                Hubungi Sekretariat Disarpus.
+              </a>
             </p>
           </div>
         </div>
